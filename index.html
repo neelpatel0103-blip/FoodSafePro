@@ -1307,6 +1307,16 @@ body.foodsafe-night-mode .account-actions-wrap .account-panel-actions button { b
 .system-message-modal.hidden { display: none; }
 .system-message-dialog { position: relative; box-sizing: border-box; width: min(420px,100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: clamp(20px,5vw,28px); border: 1px solid #e8ece6; border-radius: 20px; background: #fff; box-shadow: 0 24px 75px rgba(19,39,26,.24); }
 .system-message-dialog #system-message-text { overflow-wrap: anywhere; line-height: 1.6; }
+.unauthorized-access-screen { position:fixed;z-index:9999;inset:0;box-sizing:border-box;padding:24px;display:none;place-items:center;background:rgba(18,29,22,.78);backdrop-filter:blur(10px); }
+.unauthorized-access-screen.is-visible { display:grid; }
+.unauthorized-access-card { width:min(520px,100%);padding:34px 30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;background:linear-gradient(145deg,#173d2b,#10291d);box-shadow:0 28px 90px rgba(5,18,10,.45); }
+.unauthorized-access-icon { width:62px;height:62px;margin-bottom:16px;border:1px solid rgba(255,255,255,.16);border-radius:50%;display:grid;place-items:center;color:#ffd6b0;background:rgba(255,255,255,.08);font-size:24px }
+.unauthorized-access-card h2 { margin:0 0 8px;font-size:22px;line-height:1.25 }
+.unauthorized-access-card p { max-width:430px;margin:0;color:#d4e2d8;font-size:12px;line-height:1.75 }
+.unauthorized-access-card strong { color:#fff }
+.unauthorized-access-card button { min-height:42px;margin-top:20px;padding:0 16px;border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#173d2b;background:#fff;font-size:11px;font-weight:800;cursor:pointer }
+.unauthorized-access-card #unauthorizedAccessPassword { box-sizing:border-box;min-height:44px;color:#20372a;background:#fff;border:1px solid rgba(255,255,255,.25); }
+.unauthorized-access-card #unauthorizedAccessPasswordStatus { color:#ffd6b0;min-height:18px; }
 .workflow-input-modal { position: fixed; z-index: 130; inset: 0; box-sizing: border-box; padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom)); display: grid; place-items: center; background: rgba(18,34,24,.5); backdrop-filter: blur(4px); }
 .workflow-input-modal.hidden { display: none; }
 .workflow-input-dialog { box-sizing: border-box; width: min(480px,100%); max-height: calc(100dvh - 32px); overflow-y: auto; padding: clamp(20px,5vw,28px); border: 1px solid #e8ece6; border-radius: 20px; background: #fff; box-shadow: 0 24px 75px rgba(19,39,26,.24); }
@@ -2769,6 +2779,20 @@ body.foodsafe-night-mode #dashboardHelpdeskView.is-admin .helpdesk-admin-tools {
   </section>
 </div>
 
+<section id="unauthorizedAccessScreen" class="unauthorized-access-screen" role="alertdialog" aria-modal="true" aria-labelledby="unauthorizedAccessTitle" aria-describedby="unauthorizedAccessMessage">
+  <div class="unauthorized-access-card">
+    <div class="unauthorized-access-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></div>
+    <h2 id="unauthorizedAccessTitle">Unauthorized access attempt detected</h2>
+    <p id="unauthorizedAccessMessage">This action is not permitted. <strong>The administrator has been notified</strong> and this incident may be recorded in the audit log.</p>
+    <div id="unauthorizedAccessLockForm" class="hidden mt-4 w-full" style="max-width:360px">
+      <input id="unauthorizedAccessPassword" type="password" autocomplete="off" maxlength="128" class="w-full border rounded-lg px-3 py-2.5 text-sm" placeholder="Enter administrator inspection password">
+      <p id="unauthorizedAccessPasswordStatus" class="text-xs mt-2" role="alert"></p>
+      <button type="button" class="mt-3" onclick="verifyUnauthorizedAccessPassword()">Unlock</button>
+    </div>
+    <button id="unauthorizedAccessDismissButton" type="button" onclick="dismissUnauthorizedAccessWarning()">I understand</button>
+  </div>
+</section>
+
 <!-- CENTERED SYSTEM MESSAGE NOTIFICATION MODAL -->
 <div id="system-message-modal" class="system-message-modal hidden" role="presentation" onclick="if(event.target===this)closeSystemMessage()">
   <section class="system-message-dialog text-center" role="alertdialog" aria-modal="true" aria-labelledby="system-message-title" aria-describedby="system-message-text">
@@ -3414,6 +3438,18 @@ body.foodsafe-night-mode #dashboardHelpdeskView.is-admin .helpdesk-admin-tools {
         </div>
         <button id="newStaffAuthenticatorToggle" class="new-staff-authenticator-toggle" type="button" role="switch" aria-checked="false" aria-label="Require authenticator setup for new staff signups" onclick="toggleNewStaffAuthenticatorRequirement()" disabled></button>
       </section>
+      <section class="new-staff-authenticator-setting" aria-labelledby="browser-inspection-lock-title">
+        <div>
+          <h4 id="browser-inspection-lock-title">Server-verified browser inspection lock</h4>
+          <p>Require an administrator password after a browser inspection attempt. This is a deterrent layer; DevTools cannot be completely prevented by browser code.</p>
+          <p id="browserInspectionLockStatus" class="new-staff-authenticator-status" role="status" aria-live="polite">Loading browser inspection lock…</p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <input id="browserInspectionLockPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" class="border rounded-lg px-3 py-2 text-xs" placeholder="Set inspection lock password">
+            <button id="browserInspectionLockSave" type="button" class="staff-deletion-button" onclick="saveBrowserInspectionLock(true)">Set password</button>
+          </div>
+        </div>
+        <button id="browserInspectionLockToggle" class="new-staff-authenticator-toggle" type="button" role="switch" aria-checked="false" aria-label="Enable browser inspection lock" onclick="toggleBrowserInspectionLock()" disabled></button>
+      </section>
       <div class="access-control-toolbar">
         <label class="workflow-field" for="accessControlStaffSearch">Search staff members<input id="accessControlStaffSearch" type="search" placeholder="Search by staff name or username" autocomplete="off" oninput="filterAccessControlStaff()"></label>
         <label class="workflow-field" for="accessControlStaffSelect">Or select staff member<select id="accessControlStaffSelect" onchange="selectAccessControlStaff()"><option value="">Choose a staff member…</option></select></label>
@@ -3635,7 +3671,7 @@ const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes
 const foodSafeProClient = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const foodSafeProPublicClient = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{autoRefreshToken:false,persistSession:false,detectSessionInUrl:false}}) : null;
 
-let currentUser = null, currentRole = null, currentProfile = null, currentAuthUser = null, currentDashboardView = 'account', data = [], filteredData = [], charts = {}, cleaningAssignmentReport = [], correctiveActionReport = [], incidentLearningCases = [], adminStaffPairChats = [], staffAccessBlocked = new Set(), staffAccessStaff = [], selectedAccessStaffId = '', accessControlLoadRequest = 0, maintenanceAllowedStaffIds = new Set(), maintenanceScheduledEndAt = null, maintenanceAccessPending = false, maintenanceAccessResolver = null, maintenanceLoginActive = false, authenticatorLoginPending = false, passwordRecoveryPending = false, staffAccessRefreshTimer = null, staffAccessRealtimeChannel = null, nightModeActive = false, workflowDeadlineTimer = null, workflowDeadlineChecksInitialized = false, workflowNotificationError = '', workflowNotificationEventsBound = false, staffAdminChatThreadId = null, staffAdminChatContacts = [], staffAdminChatPollTimer = null, staffAdminChatEventsBound = false, workflowConfirmationResolver = null, workflowConfirmationPreviousFocus = null, workflowInputResolver = null, workflowInputPreviousFocus = null, systemMessagePreviousFocus = null, pendingTotpFactorId = '', mandatoryTotpSetupPending = false, requireAuthenticatorForNewStaff = false, staffManagementAccounts = [], pendingStaffRecordDeletion = null, pendingStaffBulkDeletion = null, profileSetupRequired = false, accountProfileEditField = '';
+let currentUser = null, currentRole = null, currentProfile = null, currentAuthUser = null, currentDashboardView = 'account', data = [], filteredData = [], charts = {}, cleaningAssignmentReport = [], correctiveActionReport = [], incidentLearningCases = [], adminStaffPairChats = [], staffAccessBlocked = new Set(), staffAccessStaff = [], selectedAccessStaffId = '', accessControlLoadRequest = 0, maintenanceAllowedStaffIds = new Set(), maintenanceScheduledEndAt = null, maintenanceAccessPending = false, maintenanceAccessResolver = null, maintenanceLoginActive = false, authenticatorLoginPending = false, passwordRecoveryPending = false, staffAccessRefreshTimer = null, staffAccessRealtimeChannel = null, nightModeActive = false, workflowDeadlineTimer = null, workflowDeadlineChecksInitialized = false, workflowNotificationError = '', workflowNotificationEventsBound = false, staffAdminChatThreadId = null, staffAdminChatContacts = [], staffAdminChatPollTimer = null, staffAdminChatEventsBound = false, workflowConfirmationResolver = null, workflowConfirmationPreviousFocus = null, workflowInputResolver = null, workflowInputPreviousFocus = null, systemMessagePreviousFocus = null, pendingTotpFactorId = '', mandatoryTotpSetupPending = false, requireAuthenticatorForNewStaff = false, browserInspectionLockEnabled = false, staffManagementAccounts = [], pendingStaffRecordDeletion = null, pendingStaffBulkDeletion = null, profileSetupRequired = false, accountProfileEditField = '';
 let auditSessionId = '', auditSessionStartedAt = 0, auditQueue = [], auditFlushTimer = null, auditFlushPromise = null, auditUiEventsBound = false, auditManagementAccounts = [], auditEvents = [], auditRenderedCount = 0, auditLoggingError = '', auditEventsRequestId = 0, auditLoggingEnabled = true;
 let whatsNewRealtimeChannel=null,whatsNewRefreshTimer=null,whatsNewNotificationEventsBound=false,homepageFeedbackPreviousFocus=null,helpdeskNoticePreviousFocus=null,helpdeskNoticeFocusTargetId='',helpdeskSelectedTicketId='',helpdeskGuestTicketId='',helpdeskGuestSecret='',helpdeskListRequest=0,helpdeskDetailRequest=0;
 let changeUsernameAvailabilityTimer=null,changeUsernameAvailabilityRequest=0,changeEmailAvailabilityTimer=null,changeEmailAvailabilityRequest=0,changeEmailAvailabilityState='',changeEmailAvailabilityValue='',changeEmailAvailabilityMessage='',changeEmailCurrentAddress='',pendingEmailChangeEmail='',lastConfirmedEmailChangeEmail='';
@@ -3858,6 +3894,93 @@ async function loadNewStaffAuthenticatorSetting(){
     status.textContent=`Could not load signup security setting. ${newStaffAuthenticatorSettingErrorMessage(error)}`;
   }
 }
+async function sha256Text(value){
+  if(!window.crypto?.subtle)throw new Error('Secure password hashing is unavailable in this browser.');
+  const bytes=new TextEncoder().encode(value);
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+async function loadBrowserInspectionLockSetting(){
+  const button=$('browserInspectionLockToggle'),status=$('browserInspectionLockStatus');
+  if(!button||!status)return;
+  button.disabled=true;
+  status.classList.remove('error','success');
+  status.textContent='Loading browser inspection lock…';
+  try{
+    const {data:setting,error}=await foodSafeProClient.from('foodsafe_security_settings')
+      .select('browser_inspection_lock_enabled').eq('id','main').maybeSingle();
+    if(error)throw error;
+    browserInspectionLockEnabled=setting?.browser_inspection_lock_enabled===true;
+    button.setAttribute('aria-checked',String(browserInspectionLockEnabled));
+    button.disabled=false;
+    status.textContent=browserInspectionLockEnabled
+      ?'Enabled. Browser inspection attempts require the administrator lock password.'
+      :'Disabled. Browser inspection attempts show only the warning screen.';
+  }catch(error){
+    console.error('Could not load browser inspection lock setting:',error);
+    button.disabled=true;
+    status.classList.add('error');
+    status.textContent='Apply supabase/inspection-lock.sql before enabling this server-verified lock.';
+  }
+}
+async function saveBrowserInspectionLock(enabled){
+  if(currentRole!=='admin'||isReadOnlyDemo())return;
+  const password=$('browserInspectionLockPassword')?.value||'';
+  if(enabled&&password.length<8){
+    $('browserInspectionLockStatus').textContent='Use an inspection lock password with at least 8 characters.';
+    $('browserInspectionLockStatus').classList.add('error');
+    return;
+  }
+  try{
+    const hash=enabled?await sha256Text(password):null;
+    const {error}=await foodSafeProClient.rpc('foodsafe_set_browser_inspection_lock',{
+      p_enabled:enabled,
+      p_password_hash:hash
+    });
+    if(error)throw error;
+    if(enabled)$('browserInspectionLockPassword').value='';
+    await loadBrowserInspectionLockSetting();
+  }catch(error){
+    console.error('Could not save browser inspection lock:',error);
+    const status=$('browserInspectionLockStatus');
+    status?.classList.add('error');
+    if(status)status.textContent=error.message||'Could not save browser inspection lock.';
+  }
+}
+async function toggleBrowserInspectionLock(){
+  if(!browserInspectionLockEnabled){
+    await saveBrowserInspectionLock(true);
+  }else{
+    await saveBrowserInspectionLock(false);
+  }
+}
+async function verifyUnauthorizedAccessPassword(){
+  const input=$('unauthorizedAccessPassword'),status=$('unauthorizedAccessPasswordStatus');
+  if(!input||!status)return;
+  const password=input.value||'';
+  if(!password){
+    status.textContent='Enter the administrator inspection password.';
+    return;
+  }
+  status.textContent='Verifying…';
+  try{
+    const hash=await sha256Text(password);
+    const {data:verified,error}=await foodSafeProClient.rpc('foodsafe_verify_browser_inspection_lock',{
+      p_password_hash:hash
+    });
+    if(error)throw error;
+    if(verified===true){
+      input.value='';
+      status.textContent='';
+      dismissUnauthorizedAccessWarning();
+      showSystemMessage('Access restored','The server-verified inspection lock has been unlocked.','green','Continue');
+    }else{
+      status.textContent='Incorrect password.';
+    }
+  }catch(error){
+    status.textContent=error.message||'Could not verify the inspection lock password.';
+  }
+}
 async function toggleNewStaffAuthenticatorRequirement(){
   if(currentRole!=='admin'||isReadOnlyDemo())return;
   const button=$('newStaffAuthenticatorToggle'),status=$('newStaffAuthenticatorStatus');
@@ -3948,6 +4071,7 @@ async function loadAccessControlStaff(){
   const select=$('accessControlStaffSelect'),status=$('accessControlStatus'),list=$('accessControlList');
   if(!select||!status||!list)return;
   await loadNewStaffAuthenticatorSetting();
+  await loadBrowserInspectionLockSetting();
   status.classList.remove('error');
   status.textContent='Loading staff accounts…';
   list.replaceChildren();
@@ -9752,6 +9876,63 @@ function showAppMessage(message){
   showSystemMessage('FoodSafe Pro',String(message),'error','Close');
 }
 
+let unauthorizedAccessWarningShown=false;
+
+function showUnauthorizedAccessWarning(source='browser inspection tools'){
+  const screen=$('unauthorizedAccessScreen');
+  if(!screen)return;
+  unauthorizedAccessWarningShown=true;
+  screen.classList.add('is-visible');
+  document.body.style.overflow='hidden';
+  const lockForm=$('unauthorizedAccessLockForm');
+  const dismissButton=$('unauthorizedAccessDismissButton');
+  if(lockForm)dismissButton?.classList.toggle('hidden',browserInspectionLockEnabled);
+  if(lockForm)lockForm.classList.toggle('hidden',!browserInspectionLockEnabled);
+  if(browserInspectionLockEnabled)$('unauthorizedAccessPassword')?.focus();
+  const message=$('unauthorizedAccessMessage');
+  if(message){
+    message.innerHTML='This action is not permitted. <strong>The administrator has been notified</strong> and this incident may be recorded in the audit log.';
+  }
+  if(currentProfile&&!isReadOnlyDemo()){
+    queueAuditEvent('ui.action',{
+      page:currentDashboardView,
+      action:'unauthorized_access_attempt',
+      control:source
+    });
+    void flushAuditEvents();
+  }
+  console.warn(`Security warning: ${source} attempted.`);
+  try{
+    sessionStorage.setItem('foodsafe-unauthorized-access','1');
+  }catch(_storageError){}
+}
+
+function dismissUnauthorizedAccessWarning(){
+  const screen=$('unauthorizedAccessScreen');
+  if(!screen)return;
+  screen.classList.remove('is-visible');
+  document.body.style.overflow='';
+  unauthorizedAccessWarningShown=false;
+}
+
+document.addEventListener('keydown',event=>{
+  const key=event.key.toLowerCase();
+  const inspectTools=event.key==='F12'
+    ||(event.ctrlKey&&event.shiftKey&&['i','j','c','k'].includes(key))
+    ||(event.ctrlKey&&['u','s'].includes(key))
+    ||(event.metaKey&&event.altKey&&['i','j','c'].includes(key));
+  if(inspectTools){
+    event.preventDefault();
+    event.stopPropagation();
+    showUnauthorizedAccessWarning('browser developer tools shortcut');
+  }
+});
+
+document.addEventListener('contextmenu',event=>{
+  event.preventDefault();
+  showUnauthorizedAccessWarning('right-click or browser inspection menu');
+});
+
 function bypassMaintenance() {
   $('maintenance-screen').classList.add('hidden');
   showLogin();
@@ -10313,6 +10494,7 @@ async function login() {
     $('app').classList.remove('hidden');
 
     await loadMyStaffAccessControls();
+    await loadBrowserInspectionLockSetting();
     await loadWebThemes();
     updateDashboardRoleUI();
 
