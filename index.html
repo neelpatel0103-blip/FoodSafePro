@@ -20,13 +20,14 @@ body { background-color: #f8fafc; font-family: "Arial", sans-serif; }
 .floating-label input:focus, .floating-label select:focus { border-color: #3b82f6; }
 .floating-label label { position: absolute; left: 12px; top: 12px; color: #9ca3af; transition: all 0.2s ease; pointer-events: none; background: #f8fafc; padding: 0 4px; font-size: 14px; }
 .floating-label input:focus + label, .floating-label select:focus + label, .floating-label input:not(:placeholder-shown) + label, .floating-label select:not([value=""]) + label { top: -8px; font-size: 12px; color: #3b82f6; }
-.availability-indicator { position: absolute; top: 10px; right: 10px; width: 23px; height: 23px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 800; line-height: 1; }
+.availability-indicator { position:absolute;top:50%;right:12px;width:auto;height:auto;display:grid;place-items:center;transform:translateY(-50%);font-size:15px;font-weight:800;line-height:1;background:transparent;box-shadow:none }
 .availability-indicator[hidden] { display: none; }
-.availability-indicator.available { color: #fff; background: #16a34a; box-shadow: 0 0 0 3px #dcfce7; }
-.availability-indicator.taken { color: #fff; background: #dc2626; }
-.availability-indicator.checking { color: #475569; background: #e2e8f0; }
-.availability-indicator.unavailable { color: #fff; background: #d97706; }
-.eye-btn { position: absolute; right: 12px; top: 12px; cursor: pointer; font-size: 14px; color: #9ca3af; }
+.availability-indicator.available { color:#16a34a;background:transparent;box-shadow:none }
+.availability-indicator.taken { color:#dc2626;background:transparent;box-shadow:none }
+.availability-indicator.checking { color:#64748b;background:transparent;box-shadow:none }
+.availability-indicator.unavailable { color:#d97706;background:transparent;box-shadow:none }
+.eye-btn { position:absolute;right:9px;top:50%;width:30px;height:30px;border:0;border-radius:8px;display:grid;place-items:center;transform:translateY(-50%);cursor:pointer;color:#7a8780;background:transparent;font-size:13px }
+.eye-btn:hover { color:#397453;background:#edf4ed }
 .login-btn { background-color: #3b82f6; }
 .login-btn:hover { background-color: #2563eb; }
 .link-btn { cursor: pointer; color: #3b82f6; }
@@ -90,7 +91,10 @@ th{background:#f1f5f9;color:#6b7280;}
 .staff-account-card > p { min-height:32px;margin:0 0 12px;color:#7b877f;font-size:10px;line-height:1.6; }
 .staff-account-card-email { grid-column:1 / -1; }
 .staff-account-field { margin-bottom:10px; }
-.staff-account-field input { width:100%;min-height:42px;padding:10px 12px;border:1px solid #dfe6dd;border-radius:9px;outline:none;color:#34483a;background:#fff;font-size:11px; }
+.staff-account-field { position:relative; }
+.staff-account-field input { width:100%;min-height:42px;padding:10px 42px 10px 12px;border:1px solid #dfe6dd;border-radius:9px;outline:none;color:#34483a;background:#fff;font-size:11px; }
+.staff-account-field .eye-btn { top:50%;right:7px; }
+.staff-account-field #admin-staff-password-match { right:44px; }
 .staff-account-field input:focus { border-color:#65a27c;box-shadow:0 0 0 3px rgba(101,162,124,.12); }
 .staff-account-primary { min-height:38px;padding:0 12px;border:0;border-radius:9px;color:#fff;background:#397453;font-size:10px;font-weight:800;cursor:pointer; }
 .staff-account-primary:hover { background:#2f6646; }
@@ -952,7 +956,9 @@ body.foodsafe-night-mode .access-control-staff-result small { color: #aab9ae; }
 .chat-theme-toggle { width:34px; height:34px; min-height:34px; padding:0; border:1px solid #e1e8df; border-radius:9px; display:inline-grid; place-items:center; color:#52665a; background:#f7f9f6; font-size:13px; cursor:pointer; }
 .chat-theme-toggle span { display:none; }
 .chat-theme-toggle:hover { border-color: #bdcfbf; background: #edf5eb; }
-.password-match-tick { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); color: #21864d; font-size: 15px; pointer-events: none; }
+.password-match-tick { position:absolute;top:50%;right:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;transform:translateY(-50%);font-size:10px;pointer-events:none;box-shadow:0 0 0 3px transparent }
+.password-match-tick.match { width:auto;height:auto;border-radius:0;color:#2c9657;background:transparent;box-shadow:none;font-size:15px }
+.password-match-tick.mismatch { width:auto;height:auto;border-radius:0;color:#c94b45;background:transparent;box-shadow:none;font-size:15px }
 .chat-dialog-delete { min-height: 34px; padding: 0 10px; border: 1px solid #f0d7d4; border-radius: 9px; color: #a5433f; background: #fff8f7; font-size: 10px; font-weight: 750; cursor: pointer; }
 .chat-dialog-delete:disabled { opacity: .55; cursor: wait; }
 .chat-admin-delete-thread { min-height: 34px; padding: 0 10px; border: 1px solid #e8c5c2; border-radius: 9px; color: #9e332e; background: #fff3f2; font-size: 10px; font-weight: 750; cursor: pointer; }
@@ -2819,7 +2825,7 @@ body.foodsafe-night-mode #dashboardHelpdeskView.is-admin .helpdesk-admin-tools {
 
     <div id="login-form" class="w-full transition-all duration-500">
       <div class="relative floating-label"><input type="text" id="login-username" placeholder=" " autocomplete="username"/><label for="login-username">Username or Email Address</label></div>
-      <div class="relative floating-label"><input type="password" id="login-password" placeholder=" " autocomplete="current-password"/><label for="login-password">Password</label><span id="toggle-login-pass" class="eye-btn" role="button" tabindex="0">👁️</span></div>
+      <div class="relative floating-label"><input type="password" id="login-password" placeholder=" " autocomplete="current-password"/><label for="login-password">Password</label><button id="toggle-login-pass" class="eye-btn" type="button" aria-label="Show password" title="Show password"><i class="fas fa-eye" aria-hidden="true"></i></button></div>
       <button onclick="login()" class="w-full py-2.5 rounded text-white font-semibold login-btn mb-2">Log In</button>
       <a class="text-sm link-btn mb-2 inline-block" onclick="showReset()">Forgot password?</a>
       <p class="text-sm mt-2">Don't have an account? <span class="link-btn" onclick="showCreate()">Sign up</span></p>
@@ -2828,7 +2834,7 @@ body.foodsafe-night-mode #dashboardHelpdeskView.is-admin .helpdesk-admin-tools {
     <div id="create-form" class="hidden w-full transition-all duration-500">
       <div class="relative floating-label"><input class="availability-input" type="text" id="create-username" placeholder=" " autocomplete="username" maxlength="24" aria-describedby="create-username-availability"/><label for="create-username">Username (3–24 characters)</label><span id="create-username-availability" class="availability-indicator" role="status" aria-live="polite" aria-atomic="true" hidden></span></div>
       <div class="relative floating-label"><input class="availability-input" type="email" id="create-email" placeholder=" " autocomplete="email" aria-describedby="create-email-availability"/><label for="create-email">Email Address</label><span id="create-email-availability" class="availability-indicator" role="status" aria-live="polite" aria-atomic="true" hidden></span></div>
-      <div class="relative floating-label"><input type="password" id="create-password" placeholder=" " autocomplete="new-password" oninput="updatePasswordMatchIndicator('create-password','confirm-password','create-password-match')"/><label for="create-password">Password (minimum 8 characters)</label><span id="toggle-create-pass" class="eye-btn" role="button" tabindex="0">👁️</span></div>
+      <div class="relative floating-label"><input type="password" id="create-password" placeholder=" " autocomplete="new-password" oninput="updatePasswordMatchIndicator('create-password','confirm-password','create-password-match')"/><label for="create-password">Password (minimum 8 characters)</label><button id="toggle-create-pass" class="eye-btn" type="button" aria-label="Show password" title="Show password"><i class="fas fa-eye" aria-hidden="true"></i></button></div>
       <div class="relative floating-label"><input type="password" id="confirm-password" placeholder=" " autocomplete="new-password" oninput="updatePasswordMatchIndicator('create-password','confirm-password','create-password-match')"/><label for="confirm-password">Confirm Password</label><span id="create-password-match" class="password-match-tick hidden" role="status" aria-label="Passwords match" aria-live="polite"><i class="fas fa-check" aria-hidden="true"></i></span></div>
       <button onclick="createAccount()" class="w-full py-2.5 rounded text-white font-semibold login-btn mb-2">Create Account</button>
       <p class="text-xs text-gray-500 mb-2">New accounts are auto-approved. Verify your email before logging in.</p>
@@ -3702,7 +3708,15 @@ function showLogin(){ $('landing-page').classList.add('hidden'); $('login-card')
 function showCreate(){ $('landing-page').classList.add('hidden'); $('login-card').classList.remove('hidden'); hideAuthForms();$('create-form').classList.remove('hidden');hideMessage();}
 function showReset(){hideAuthForms();$('reset-form').classList.remove('hidden');hideMessage();}
 function showVerify(email=''){hideAuthForms();$('verify-form').classList.remove('hidden');$('verify-email').value=email;hideMessage();}
-function togglePassword(id, btnId){const p=$(id),b=$(btnId);if(!p||!b)return;if(p.type==='password'){p.type='text';b.textContent='🙈';}else{p.type='password';b.textContent='👁️';}}
+function togglePassword(id,btnId){
+  const password=$(id),button=$(btnId);
+  if(!password||!button)return;
+  const show=password.type==='password';
+  password.type=show?'text':'password';
+  button.innerHTML=`<i class="fas ${show?'fa-eye-slash':'fa-eye'}" aria-hidden="true"></i>`;
+  button.setAttribute('aria-label',show?'Hide password':'Show password');
+  button.title=show?'Hide password':'Show password';
+}
 $('toggle-login-pass').onclick=()=>togglePassword('login-password','toggle-login-pass');
 $('toggle-create-pass').onclick=()=>togglePassword('create-password','toggle-create-pass');
 function configCheck(){if(!configured){showMessage('Connect FoodSafe Pro to Supabase by checking the project URL and publishable key in index.html.','error');return false;}if(!foodSafeProClient){showMessage('The Supabase library did not load. Check your internet connection and refresh.','error');return false;}return true;}
@@ -9779,8 +9793,19 @@ function updatePasswordMatchIndicator(passwordId,confirmId,indicatorId){
   const password=$(passwordId)?.value||'';
   const confirm=$(confirmId)?.value||'';
   const indicator=$(indicatorId);
-  const matches=Boolean(password&&confirm&&password===confirm);
-  indicator?.classList.toggle('hidden',!matches);
+  if(!indicator)return Boolean(password&&confirm&&password===confirm);
+  indicator.classList.remove('hidden','match','mismatch');
+  if(!confirm){
+    indicator.classList.add('hidden');
+    return false;
+  }
+  const matches=password.length>0&&password===confirm;
+  indicator.classList.add(matches?'match':'mismatch');
+  indicator.setAttribute('aria-label',matches?'Passwords match':'Passwords do not match');
+  indicator.setAttribute('title',matches?'Passwords match':'Passwords do not match');
+  indicator.innerHTML=matches
+    ?'<i class="fas fa-check" aria-hidden="true"></i>'
+    :'<i class="fas fa-xmark" aria-hidden="true"></i>';
   return matches;
 }
 
@@ -9987,10 +10012,15 @@ function setSignupAvailability(field, state, message = '') {
   if (!indicator || !input) return;
 
   indicator.className = `availability-indicator${state ? ` ${state}` : ''}`;
-  indicator.textContent = state === 'available' ? '✓' :
-    state === 'taken' ? '×' :
-    state === 'checking' ? '…' :
-    state === 'unavailable' ? '!' : '';
+  indicator.innerHTML = state === 'available'
+    ? '<i class="fas fa-check" aria-hidden="true"></i>'
+    : state === 'taken'
+      ? '<i class="fas fa-xmark" aria-hidden="true"></i>'
+      : state === 'checking'
+        ? '<i class="fas fa-ellipsis" aria-hidden="true"></i>'
+        : state === 'unavailable'
+          ? '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i>'
+          : '';
   indicator.hidden = !state;
   indicator.setAttribute('aria-label', message);
   if (state === 'taken') input.setAttribute('aria-invalid', 'true');
@@ -10623,7 +10653,15 @@ function setChangeUsernameAvailability(state,message=''){
   const indicator=$('modal-new-username-availability'),input=$('modal-new-username');
   if(!indicator||!input)return;
   indicator.className=`availability-indicator${state?` ${state}`:''}`;
-  indicator.textContent=state==='available'?'✓':state==='taken'?'×':state==='checking'?'…':state==='unavailable'?'!':'';
+  indicator.innerHTML=state==='available'
+    ?'<i class="fas fa-check" aria-hidden="true"></i>'
+    :state==='taken'
+      ?'<i class="fas fa-xmark" aria-hidden="true"></i>'
+      :state==='checking'
+        ?'<i class="fas fa-ellipsis" aria-hidden="true"></i>'
+        :state==='unavailable'
+          ?'<i class="fas fa-triangle-exclamation" aria-hidden="true"></i>'
+          :'';
   indicator.hidden=!state;
   indicator.setAttribute('aria-label',message);
   indicator.title=message;
@@ -11110,7 +11148,11 @@ function setChangeEmailAvailability(state,message=''){
   const input=$('modal-new-email');
   if(!indicator||!input)return;
   indicator.className=`availability-indicator${state?` ${state}`:''}`;
-  indicator.textContent=state==='available'?'✓':state==='taken'?'×':'';
+  indicator.innerHTML=state==='available'
+    ?'<i class="fas fa-check" aria-hidden="true"></i>'
+    :state==='taken'
+      ?'<i class="fas fa-xmark" aria-hidden="true"></i>'
+      :'';
   indicator.hidden=!state;
   indicator.setAttribute('aria-label',message);
   indicator.title=message;
@@ -11467,11 +11509,13 @@ function openAdminStaffAccountManager(account){
           <p>Enter and confirm a replacement password for this account.</p>
           <div class="staff-account-field">
             <input id="admin-staff-new-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="New password (minimum 8 characters)" oninput="updatePasswordMatchIndicator('admin-staff-new-password','admin-staff-confirm-password','admin-staff-password-match')">
+            <button id="toggle-admin-staff-new-password" class="eye-btn" type="button" aria-label="Show password" title="Show password" onclick="togglePassword('admin-staff-new-password','toggle-admin-staff-new-password')"><i class="fas fa-eye" aria-hidden="true"></i></button>
           </div>
           <div class="staff-account-field">
             <input id="admin-staff-confirm-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Confirm new password" oninput="updatePasswordMatchIndicator('admin-staff-new-password','admin-staff-confirm-password','admin-staff-password-match')">
+            <button id="toggle-admin-staff-confirm-password" class="eye-btn" type="button" aria-label="Show password" title="Show password" onclick="togglePassword('admin-staff-confirm-password','toggle-admin-staff-confirm-password')"><i class="fas fa-eye" aria-hidden="true"></i></button>
+            <span id="admin-staff-password-match" class="password-match-tick hidden" role="status" aria-live="polite"></span>
           </div>
-          <span id="admin-staff-password-match" class="text-xs text-green-700 hidden"><i class="fas fa-check mr-1"></i>Passwords match</span>
           <button id="adminStaffSetPasswordButton" type="button" onclick="setAdminStaffPassword('${staffId}')" class="staff-account-primary mt-2"><i class="fas fa-lock mr-2"></i>Update password</button>
         </section>
         <section class="staff-account-card staff-account-card-email">
@@ -11523,13 +11567,13 @@ async function callAdminStaffManagement(action,staffId,extra={}){
     :window.location.origin+window.location.pathname;
   const body={action,staffId,...extra,...(redirectTo?{redirectTo}:{})};
   let result=null,error=null;
-  for(const functionName of ['foodsafe-admin-staff-management','staff-management-Edge-Function']){
+  for(const functionName of ['staff-management-Edge-Function','foodsafe-admin-staff-management']){
     const invocation=await foodSafeProClient.functions.invoke(functionName,{body});
     result=invocation.data;
     error=invocation.error;
     if(!error)break;
     const status=Number(error?.status||error?.context?.status||0);
-    if(functionName==='foodsafe-admin-staff-management'&&status!==404)break;
+    if(functionName==='staff-management-Edge-Function'&&status!==404)break;
   }
   if(error){
     let message=result?.message;
@@ -11635,10 +11679,10 @@ function staffManagementFetchErrorMessage(error){
   const errorName=error?.name||error?.constructor?.name;
   const status=Number(error?.status||error?.context?.status||0);
   if(status===404){
-    return 'The foodsafe-admin-staff-management Edge Function is not deployed in Supabase project uuurznggzieuypzozcwr. Deploy the function, or confirm that the app URL belongs to the same Supabase project.';
+    return 'Neither staff-management Edge Function name was found in Supabase project uuurznggzieuypzozcwr. Deploy the function as staff-management-Edge-Function or foodsafe-admin-staff-management.';
   }
   return errorName==='FunctionsFetchError'
-    ?'Could not reach the staff-management Edge Function. Deploy foodsafe-admin-staff-management to the same Supabase project as this app, then check network access and function CORS.'
+    ?'Could not reach staff-management-Edge-Function. Check that it is deployed in project uuurznggzieuypzozcwr and verify network access and CORS.'
     :'';
 }
 
@@ -11658,9 +11702,17 @@ async function loadStaffDeletionRecords(){
   }
   setStaffDeletionStatus('Loading staff records…');
   try{
-    const {data:result,error}=await foodSafeProClient.functions.invoke('foodsafe-admin-staff-management',{
-      body:{action:'list_records',staffId,category}
-    });
+    let result=null,error=null;
+    for(const functionName of ['staff-management-Edge-Function','foodsafe-admin-staff-management']){
+      const invocation=await foodSafeProClient.functions.invoke(functionName,{
+        body:{action:'list_records',staffId,category}
+      });
+      result=invocation.data;
+      error=invocation.error;
+      if(!error)break;
+      const status=Number(error?.status||error?.context?.status||0);
+      if(functionName==='staff-management-Edge-Function'&&status!==404)break;
+    }
     if(error){
       let message=result?.message;
       if(!message&&error.context?.clone){
