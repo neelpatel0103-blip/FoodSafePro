@@ -109,8 +109,13 @@ body.foodsafe-night-mode .site-access-gate-actions a { border-color:#397453;colo
 .site-access-settings h4 { margin:0 0 6px;color:#344a3a;font-size:14px; }
 .site-access-settings > p { margin:0 0 14px;color:#718076;font-size:10px;line-height:1.65; }
 .site-access-warning { margin:12px 0;padding:11px 12px;border:1px solid #f0dfbd;border-radius:10px;color:#72501f;background:#fff8e8;font-size:10px;line-height:1.6; }
-.site-access-toggle { margin-bottom:14px;display:flex;align-items:center;gap:9px;color:#344a3a;font-size:11px;font-weight:750; }
-.site-access-toggle input { width:17px;height:17px;accent-color:#28714e; }
+.site-access-toggle { position:relative;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:#344a3a;font-size:11px;font-weight:750;cursor:pointer; }
+.site-access-toggle input { position:absolute;width:1px;height:1px;margin:0;opacity:0; }
+.site-access-toggle-track { position:relative;width:44px;height:25px;flex:0 0 44px;border-radius:999px;background:#cbd5ce;transition:background .16s; }
+.site-access-toggle-track::after { position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;content:"";background:#fff;box-shadow:0 1px 3px #0002;transition:transform .16s; }
+.site-access-toggle input:checked + .site-access-toggle-track { background:var(--dashboard-accent-button-color,#28714e); }
+.site-access-toggle input:checked + .site-access-toggle-track::after { transform:translateX(19px); }
+.site-access-toggle input:focus-visible + .site-access-toggle-track { outline:3px solid var(--dashboard-focus-color,#85c89c);outline-offset:3px; }
 .site-access-fields { display:grid;grid-template-columns:1fr;gap:11px; }
 .site-access-field { display:grid;gap:5px;color:#526357;font-size:10px;font-weight:750; }
 .site-access-field input,.site-access-field textarea { box-sizing:border-box;width:100%;min-height:40px;padding:9px 11px;border:1px solid #dfe6dd;border-radius:9px;outline:none;color:#34483a;background:#fff;font:12px Arial,sans-serif; }
@@ -125,6 +130,7 @@ body.foodsafe-night-mode .site-access-gate-actions a { border-color:#397453;colo
 .site-access-settings-status.success { color:#286344; }
 body.foodsafe-night-mode #dashboardWebSettingsView .site-access-settings { border-color:#2d4034;color:#e3eee7;background:#15231a; }
 body.foodsafe-night-mode #dashboardWebSettingsView .site-access-settings h4,body.foodsafe-night-mode #dashboardWebSettingsView .site-access-toggle { color:#e2ebe4; }
+body.foodsafe-night-mode #dashboardWebSettingsView .site-access-toggle-track { background:#43534a; }
 body.foodsafe-night-mode #dashboardWebSettingsView .site-access-settings > p,body.foodsafe-night-mode #dashboardWebSettingsView .site-access-help { color:#a8b5ab; }
 body.foodsafe-night-mode #dashboardWebSettingsView .site-access-field input,body.foodsafe-night-mode #dashboardWebSettingsView .site-access-field textarea { border-color:#34483a;color:#dce7df;background:#17251c; }
 body.foodsafe-night-mode #dashboardWebSettingsView .site-access-warning { border-color:#62502e;color:#f0d7aa;background:#2e2819; }
@@ -2518,6 +2524,110 @@ body.foodsafe-night-mode .service-health-summary { border-color:#2b3c31;color:#c
   .service-health-toolbar { align-items:flex-start; }
   .service-health-toolbar button { width:100%; }
 }
+
+#app .dashboard-sidebar { color:var(--dashboard-sidebar-foreground);background:var(--dashboard-sidebar-color); }
+#app .dashboard-sidebar .dashboard-brand h1,
+#app .dashboard-sidebar .dashboard-brand .foodsafe-brand,
+#app .dashboard-side-nav a,
+#app .dashboard-side-actions button,
+#app .dashboard-side-actions > a,
+#app .dashboard-side-admin button,
+#app .dashboard-side-admin > a { color:var(--dashboard-sidebar-foreground); }
+#app .dashboard-sidebar .dashboard-brand p,
+#app .dashboard-side-label { color:color-mix(in srgb,var(--dashboard-sidebar-foreground) 72%,transparent); }
+#app .dashboard-brand-mark { color:var(--dashboard-sidebar-accent-foreground);background:var(--dashboard-sidebar-accent);border-color:color-mix(in srgb,var(--dashboard-sidebar-foreground) 30%,transparent); }
+#app .dashboard-side-nav a i,
+#app .dashboard-side-actions button i,
+#app .dashboard-side-actions > a i,
+#app .dashboard-side-admin button i,
+#app .dashboard-side-admin > a i { color:var(--dashboard-sidebar-accent); }
+#app .dashboard-side-nav a.active,
+#app .dashboard-side-nav a.active:hover,
+#app .dashboard-side-admin button.active,
+#app .dashboard-side-admin button.active:hover { color:var(--dashboard-sidebar-foreground);background:var(--dashboard-sidebar-active-background); }
+#app .dashboard-side-nav a.active i,
+#app .dashboard-side-admin button.active i { color:var(--dashboard-sidebar-accent); }
+#app .dashboard-side-actions .side-action-primary,
+#app .dashboard-side-actions .side-action-primary:hover { color:var(--dashboard-sidebar-accent-foreground);background:var(--dashboard-sidebar-accent); }
+#app .dashboard-side-actions .side-action-primary i { color:var(--dashboard-sidebar-accent-foreground); }
+
+body #app .dashboard-topbar h2,
+body #app .dashboard-overview h2,
+body #app .dashboard-chart-card h3,
+body #app .workflow-panel h3,
+body #app .account-panel-heading h2,
+body #app .dashboard-section-view > header h2,
+body #app .dashboard-section-view > header h3,
+body #app .staff-management-header h3,
+body #app .access-control-header h3,
+body #app .web-theme-header h3,
+body #app .homepage-visibility-header h3,
+body #app .team-knowledge-header h3,
+body #app .audit-management-header h3,
+body #app .service-health-header h3 { color:var(--dashboard-accent-text); }
+body #app .dashboard-main .staff-management-kicker,
+body #app .dashboard-main .access-control-header .staff-management-kicker,
+body #app .dashboard-main .dashboard-footer-helpdesk { color:var(--dashboard-accent-text); }
+body #app .dashboard-main .dashboard-topbar-meta .dashboard-chat-trigger,
+body #app .dashboard-main .dashboard-topbar-meta .workflow-notification-trigger,
+body #app .dashboard-main .dashboard-topbar-meta .whats-new-notification-trigger { color:var(--dashboard-accent-text);border-color:var(--dashboard-accent-border); }
+body #app .dashboard-main .dashboard-topbar-meta button:not(.dashboard-topbar-logout) i { color:var(--dashboard-accent-icon); }
+body #app .dashboard-main .dashboard-role-pill { color:var(--dashboard-accent-text);background:var(--dashboard-accent-soft);border-color:var(--dashboard-accent-border); }
+body #app .dashboard-main .dashboard-section-view > header i,
+body #app .dashboard-main .account-panel-heading > i,
+body #app .dashboard-main .dashboard-overview i,
+body #app .dashboard-main .dashboard-toolbar button:not(.toolbar-primary) i { color:var(--dashboard-accent-icon); }
+body #app .dashboard-main .dashboard-footer-helpdesk,
+body #app .dashboard-main .food-safety-sources a { color:var(--dashboard-accent-text); }
+
+body #app .dashboard-toolbar .toolbar-primary,
+body #app .workflow-submit,
+body #app .workflow-export-button,
+body #app .homepage-visibility-actions button,
+body #app .whats-new-form-actions button[type="submit"]:not(#whatsNewSaveDraft),
+body #app .web-theme-actions button:not(.web-theme-restore-button),
+body #app .maintenance-settings-save,
+body #app .service-health-toolbar button,
+body #app .staff-account-primary,
+body #app .account-profile-save,
+body #app .helpdesk-primary,
+body #app .site-access-actions button { color:var(--dashboard-accent-foreground);background:var(--dashboard-accent-button-color);border-color:var(--dashboard-accent-button-color); }
+body #app .dashboard-toolbar .toolbar-primary:hover,
+body #app .workflow-submit:hover,
+body #app .workflow-export-button:hover,
+body #app .homepage-visibility-actions button:hover,
+body #app .whats-new-form-actions button[type="submit"]:not(#whatsNewSaveDraft):hover,
+body #app .web-theme-actions button:not(.web-theme-restore-button):hover,
+body #app .maintenance-settings-save:hover,
+body #app .service-health-toolbar button:hover,
+body #app .staff-account-primary:hover,
+body #app .account-profile-save:hover,
+body #app .helpdesk-primary:hover,
+body #app .site-access-actions button:hover { color:var(--dashboard-accent-foreground);background:var(--dashboard-accent-hover);border-color:var(--dashboard-accent-hover); }
+body #app .dashboard-main .staff-management-refresh,
+body #app .dashboard-main .staff-management-action:not(.suspend):not(.danger),
+body #app .dashboard-main .access-control-bulk-button { color:var(--dashboard-accent-text);border-color:var(--dashboard-accent-border);background:var(--dashboard-accent-soft); }
+body #app .dashboard-main .staff-management-refresh:hover,
+body #app .dashboard-main .staff-management-action:not(.suspend):not(.danger):hover,
+body #app .dashboard-main .access-control-bulk-button:hover { background:var(--dashboard-accent-soft);filter:brightness(.97); }
+body #app .dashboard-main a:focus-visible,
+body #app .dashboard-main button:focus-visible,
+body #app .dashboard-main input:focus-visible,
+body #app .dashboard-main select:focus-visible,
+body #app .dashboard-main textarea:focus-visible { outline-color:var(--dashboard-focus-color); }
+body #app .dashboard-sidebar :focus-visible { outline-color:var(--dashboard-sidebar-focus-color); }
+body #app .dashboard-main input[type="checkbox"],
+body #app .dashboard-main input[type="radio"],
+body #app .dashboard-main input[type="range"],
+body #app .dashboard-main progress { accent-color:var(--dashboard-accent-icon); }
+body .staff-account-tools-modal .staff-account-modal-avatar { background:linear-gradient(135deg,var(--dashboard-accent-color),var(--dashboard-accent-hover)); }
+body .staff-account-tools-modal .staff-account-modal-title strong { color:var(--dashboard-accent-text); }
+body .staff-account-tools-modal .staff-account-modal-close i { color:var(--dashboard-accent-icon); }
+body .staff-account-tools-modal .staff-account-primary { color:var(--dashboard-accent-foreground);background:var(--dashboard-accent-button-color); }
+body .staff-account-tools-modal .staff-account-primary:hover { background:var(--dashboard-accent-hover); }
+body .staff-account-tools-modal .staff-account-secondary:hover,
+body .staff-account-tools-modal .staff-account-modal-footer button:hover { color:var(--dashboard-accent-text);border-color:var(--dashboard-accent-border); }
+body .staff-account-tools-modal :focus-visible { outline-color:var(--dashboard-focus-color); }
 </style>
 </head>
 <body class="min-h-screen site-access-checking">
@@ -3664,12 +3774,16 @@ body.foodsafe-night-mode .service-health-summary { border-color:#2b3c31;color:#c
     <header class="web-theme-header">
       <span class="staff-management-kicker">DASHBOARD APPEARANCE</span>
       <h3 id="web-settings-title">Web settings</h3>
-      <p>Manage approved website links and choose separate sidebar and accent colors for the staff and administrator dashboards.</p>
+      <p>Choose separate palettes for staff and administrator dashboards. Brand marks, navigation, headings, icons, focus indicators, and primary buttons adapt automatically with readable contrast.</p>
     </header>
     <section class="site-access-settings" aria-labelledby="site-access-settings-title">
       <h4 id="site-access-settings-title"><i class="fas fa-shield-halved" aria-hidden="true"></i> Website link access</h4>
       <p>Choose the website origins where the app should open. Enter the full URL; any page path is ignored and only its origin is saved.</p>
-      <label class="site-access-toggle"><input id="siteAccessEnabled" type="checkbox"><span>Enable approved-link check</span></label>
+      <label class="site-access-toggle">
+        <input id="siteAccessEnabled" type="checkbox">
+        <span class="site-access-toggle-track" aria-hidden="true"></span>
+        <span>Enable approved-link check</span>
+      </label>
       <div class="site-access-fields">
         <label class="site-access-field" for="siteAccessPrimaryOrigin">Primary website link
           <input id="siteAccessPrimaryOrigin" type="url" inputmode="url" autocomplete="url" placeholder="https://foodsafepro.onrender.com/" required>
@@ -3677,7 +3791,7 @@ body.foodsafe-night-mode .service-health-summary { border-color:#2b3c31;color:#c
         </label>
         <label class="site-access-field" for="siteAccessSecondaryOrigins">Secondary website links
           <textarea id="siteAccessSecondaryOrigins" spellcheck="false" placeholder="https://your-backup-domain.example/"></textarea>
-          <span class="site-access-help">Optional: one HTTPS website link per line, up to 10. Only links listed here are accepted when the check is enabled.</span>
+          <span class="site-access-help">Optional: one HTTPS website link per line, up to 10. The exact local file page shown in this list can also be used. Only links listed here are accepted when the check is enabled.</span>
         </label>
       </div>
       <div class="site-access-warning"><strong>Important security limit:</strong> this check controls this page’s normal browser startup only. It cannot stop someone who copies or edits the HTML/JavaScript, or make direct Supabase API requests trustworthy. Keep Supabase Row Level Security enabled and never put service-role keys in this page.</div>
@@ -3850,7 +3964,7 @@ let siteAccessReadyPromise = null;
 let auditSessionId = '', auditSessionStartedAt = 0, auditQueue = [], auditFlushTimer = null, auditFlushPromise = null, auditUiEventsBound = false, auditManagementAccounts = [], auditEvents = [], auditRenderedCount = 0, auditLoggingError = '', auditEventsRequestId = 0, auditLoggingEnabled = true;
 let serviceHealthRefreshTimer = null, serviceHealthRequestPending = false, workflowNotificationRefreshTimer = null;
 let databaseConnectivityTimer = null, databaseConnectivityCheckPending = false, databaseConnectionUnavailable = false, databaseConnectionPreviousFocus = null;
-let whatsNewRealtimeChannel=null,whatsNewRefreshTimer=null,whatsNewNotificationEventsBound=false,homepageFeedbackPreviousFocus=null,helpdeskNoticePreviousFocus=null,helpdeskNoticeFocusTargetId='',helpdeskSelectedTicketId='',helpdeskGuestTicketId='',helpdeskGuestSecret='',helpdeskListRequest=0,helpdeskDetailRequest=0;
+let whatsNewRealtimeChannel=null,webThemeRealtimeChannel=null,whatsNewRefreshTimer=null,whatsNewNotificationEventsBound=false,homepageFeedbackPreviousFocus=null,helpdeskNoticePreviousFocus=null,helpdeskNoticeFocusTargetId='',helpdeskSelectedTicketId='',helpdeskGuestTicketId='',helpdeskGuestSecret='',helpdeskListRequest=0,helpdeskDetailRequest=0;
 let changeUsernameAvailabilityTimer=null,changeUsernameAvailabilityRequest=0,changeEmailAvailabilityTimer=null,changeEmailAvailabilityRequest=0,changeEmailAvailabilityState='',changeEmailAvailabilityValue='',changeEmailAvailabilityMessage='',changeEmailCurrentAddress='',pendingEmailChangeEmail='',lastConfirmedEmailChangeEmail='';
 const $ = id => document.getElementById(id);
 const PENDING_EMAIL_CHANGE_KEY='foodsafe-pending-email-change';
@@ -4035,6 +4149,7 @@ function applyStaffAccessAppearance(){
     icon?.classList.toggle('fa-moon',!nightModeActive);
     icon?.classList.toggle('fa-sun',nightModeActive);
   }
+  applyDashboardTheme();
 }
 function setNightModePreference(enabled){
   nightModeActive=Boolean(enabled);
@@ -5069,6 +5184,7 @@ function normalizeSiteAccessOrigin(value){
   }catch{
     throw new Error('Enter a valid website URL, including https://.');
   }
+  if(url.protocol==='file:')return url.href.toLowerCase();
   const isLocalHttp=url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname);
   if((url.protocol!=='https:'&&!isLocalHttp)||url.username||url.password||url.search||url.hash){
     throw new Error('Use an HTTPS website URL without a username, password, query, or fragment.');
@@ -5131,7 +5247,10 @@ async function ensureSiteAccess(){
       return false;
     }
     const approvedOrigins=[config.primary_origin,...config.secondary_origins];
-    if(config.enabled&&!approvedOrigins.includes(window.location.origin)){
+    const currentLocation=window.location.protocol==='file:'
+      ?window.location.href.toLowerCase()
+      :window.location.origin;
+    if(config.enabled&&!approvedOrigins.includes(currentLocation)){
       showSiteAccessGate({
         title:'This website link isn’t authorized',
         message:'This copy of FoodSafe Pro was opened from a different website link. For your security, access is only available from a link approved by the administrator.',
@@ -5217,7 +5336,10 @@ async function saveSiteAccessSettings(){
   $('siteAccessSecondaryOrigins').value=secondaryOrigins.join('\n');
   status.textContent='Website access settings saved.';
   status.classList.add('success');
-  if(enabled&&![primaryOrigin,...secondaryOrigins].includes(window.location.origin)){
+  const currentLocation=window.location.protocol==='file:'
+    ?window.location.href.toLowerCase()
+    :window.location.origin;
+  if(enabled&&![primaryOrigin,...secondaryOrigins].includes(currentLocation)){
     showSiteAccessGate({
       title:'This website link isn’t authorized',
       message:'The administrator saved a link list that does not include this website. The app is now locked.',
@@ -5229,22 +5351,93 @@ async function saveSiteAccessSettings(){
 }
 
 function getThemeForeground(hex){
+  return getThemeContrastRatio('#000000',hex)>=getThemeContrastRatio('#ffffff',hex)
+    ?'#000000':'#ffffff';
+}
+
+function getThemeLuminance(hex){
   const channels=hex.slice(1).match(/.{2}/g)?.map(channel=>parseInt(channel,16)/255)||[0,0,0];
-  const luminance=channels.map(channel=>channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4)
+  return channels.map(channel=>channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4)
     .reduce((sum,channel,index)=>sum+channel*[0.2126,0.7152,0.0722][index],0);
-  return luminance>0.179?'#17241d':'#ffffff';
+}
+
+function getThemeContrastRatio(first,second){
+  const firstLuminance=getThemeLuminance(first);
+  const secondLuminance=getThemeLuminance(second);
+  return (Math.max(firstLuminance,secondLuminance)+0.05)/(Math.min(firstLuminance,secondLuminance)+0.05);
+}
+
+function mixThemeColors(first,second,secondWeight){
+  const firstChannels=first.slice(1).match(/.{2}/g).map(channel=>parseInt(channel,16));
+  const secondChannels=second.slice(1).match(/.{2}/g).map(channel=>parseInt(channel,16));
+  return '#'+firstChannels.map((channel,index)=>
+    Math.round(channel*(1-secondWeight)+secondChannels[index]*secondWeight)
+      .toString(16).padStart(2,'0')
+  ).join('');
+}
+
+function ensureThemeContrast(color,background,targetRatio=4.5){
+  if(getThemeContrastRatio(color,background)>=targetRatio)return color;
+  const endpoint=getThemeContrastRatio('#000000',background)>=getThemeContrastRatio('#ffffff',background)
+    ?'#000000':'#ffffff';
+  let low=0,high=1;
+  for(let attempt=0;attempt<24;attempt++){
+    const midpoint=(low+high)/2;
+    if(getThemeContrastRatio(mixThemeColors(color,endpoint,midpoint),background)>=targetRatio)high=midpoint;
+    else low=midpoint;
+  }
+  return mixThemeColors(color,endpoint,high);
 }
 
 let webThemes=normalizeWebThemes(WEB_THEME_DEFAULTS);
 
+function startWebThemeRealtime(){
+  if(!currentProfile||isReadOnlyDemo()||!foodSafeProClient||webThemeRealtimeChannel)return;
+  webThemeRealtimeChannel=foodSafeProClient.channel(`web-theme-settings:${currentProfile.id}`)
+    .on('postgres_changes',{
+      event:'UPDATE',
+      schema:'public',
+      table:'foodsafe_web_settings',
+      filter:'id=eq.main'
+    },payload=>{
+      if(!payload.new?.themes)return;
+      webThemes=normalizeWebThemes(payload.new.themes);
+      applyDashboardTheme();
+    })
+    .subscribe(status=>{
+      if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
+        console.error('Live dashboard theme updates are unavailable; reload the dashboard to get the latest colors.');
+      }
+    });
+}
+
 function applyDashboardTheme(){
   const role=currentRole==='admin'?'admin':'staff';
   const theme=webThemes[role]||WEB_THEME_DEFAULTS[role];
-  const app=$('app');
-  app?.style.setProperty('--dashboard-sidebar-color',theme.sidebar);
-  app?.style.setProperty('--dashboard-sidebar-foreground',getThemeForeground(theme.sidebar));
-  app?.style.setProperty('--dashboard-accent-color',theme.accent);
-  app?.style.setProperty('--dashboard-accent-foreground',getThemeForeground(theme.accent));
+  const themeRoot=document.documentElement;
+  if(!themeRoot)return;
+  const nightMode=document.body.classList.contains('foodsafe-night-mode');
+  const contentSurface=nightMode?'#19231d':'#ffffff';
+  const accentText=ensureThemeContrast(theme.accent,contentSurface,4.5);
+  const accentButtonColor=ensureThemeContrast(theme.accent,contentSurface,3);
+  const sidebarAccent=ensureThemeContrast(theme.accent,theme.sidebar,3);
+  const accentForeground=getThemeForeground(accentButtonColor);
+  const hoverTarget=accentForeground==='#ffffff'?'#000000':'#ffffff';
+  themeRoot.style.setProperty('--dashboard-sidebar-color',theme.sidebar);
+  themeRoot.style.setProperty('--dashboard-sidebar-foreground',getThemeForeground(theme.sidebar));
+  themeRoot.style.setProperty('--dashboard-sidebar-accent',sidebarAccent);
+  themeRoot.style.setProperty('--dashboard-sidebar-accent-foreground',getThemeForeground(sidebarAccent));
+  themeRoot.style.setProperty('--dashboard-sidebar-active-background',mixThemeColors(theme.sidebar,sidebarAccent,.24));
+  themeRoot.style.setProperty('--dashboard-accent-color',theme.accent);
+  themeRoot.style.setProperty('--dashboard-accent-button-color',accentButtonColor);
+  themeRoot.style.setProperty('--dashboard-accent-foreground',accentForeground);
+  themeRoot.style.setProperty('--dashboard-accent-text',accentText);
+  themeRoot.style.setProperty('--dashboard-accent-icon',ensureThemeContrast(theme.accent,contentSurface,3));
+  themeRoot.style.setProperty('--dashboard-accent-hover',mixThemeColors(accentButtonColor,hoverTarget,.12));
+  themeRoot.style.setProperty('--dashboard-accent-soft',mixThemeColors(theme.accent,contentSurface,nightMode?0.86:0.9));
+  themeRoot.style.setProperty('--dashboard-accent-border',mixThemeColors(theme.accent,contentSurface,.66));
+  themeRoot.style.setProperty('--dashboard-focus-color',ensureThemeContrast(theme.accent,contentSurface,3));
+  themeRoot.style.setProperty('--dashboard-sidebar-focus-color',sidebarAccent);
 }
 
 async function loadWebThemes(){
@@ -5265,6 +5458,7 @@ async function loadWebThemes(){
   }
   webThemes=normalizeWebThemes(row.themes);
   applyDashboardTheme();
+  startWebThemeRealtime();
 }
 
 async function loadWebThemeSettings(){
@@ -5307,7 +5501,7 @@ async function loadWebThemeSettings(){
     section.append(heading,colors);
     list.appendChild(section);
   });
-  status.textContent='Select colors for each dashboard, then save to publish them to staff and administrators.';
+  status.textContent='Choose a sidebar and accent color for each role. Text contrast, brand details, icons, focus indicators, and primary buttons are balanced automatically.';
 }
 
 async function saveWebThemeSettings(restoreDefaults=false){
@@ -5349,7 +5543,6 @@ async function saveWebThemeSettings(restoreDefaults=false){
 
 function updateDashboardRoleUI(){
   const isAdmin=currentRole==='admin'&&!isReadOnlyDemo();
-  applyDashboardTheme();
   const nightModeKey=`foodsafe-night-mode:${currentRole}:${currentProfile?.id||''}`;
   nightModeActive=localStorage.getItem(nightModeKey)==='true';
   applyStaffAccessAppearance();
@@ -11282,6 +11475,8 @@ async function logout(){
   whatsNewRefreshTimer=null;
   if(whatsNewRealtimeChannel&&foodSafeProClient)await foodSafeProClient.removeChannel(whatsNewRealtimeChannel);
   whatsNewRealtimeChannel=null;
+  if(webThemeRealtimeChannel&&foodSafeProClient)await foodSafeProClient.removeChannel(webThemeRealtimeChannel);
+  webThemeRealtimeChannel=null;
   closeWhatsNewNotifications();
   closeHomepageFeedback();
   if(staffAccessRefreshTimer)clearInterval(staffAccessRefreshTimer);
