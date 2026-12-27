@@ -40,7 +40,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient glowing gradient orbs (blue / emerald / cyan) */
+    /* Ambient glowing gradient orbs */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -113,7 +113,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Brand header (logo + FoodSafe Pro name) */
+    /* Brand header */
     .brand {
       display: inline-flex;
       align-items: center;
@@ -170,6 +170,13 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      transition: all 0.4s ease;
+    }
+
+    .status-badge.launch-mode {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
     }
 
     .pulse-dot {
@@ -180,6 +187,10 @@
       background-color: var(--accent-cyan);
     }
 
+    .status-badge.launch-mode .pulse-dot {
+      background-color: var(--accent-emerald);
+    }
+
     .pulse-dot::after {
       content: "";
       position: absolute;
@@ -187,6 +198,10 @@
       border-radius: 50%;
       border: 2px solid var(--accent-cyan);
       animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    .status-badge.launch-mode .pulse-dot::after {
+      border-color: var(--accent-emerald);
     }
 
     @keyframes pulseRing {
@@ -211,7 +226,7 @@
       line-height: 1.72;
       color: var(--text-secondary);
       max-width: 570px;
-      margin: 0 auto 32px;
+      margin: 0 auto 30px;
     }
 
     .highlight {
@@ -219,9 +234,9 @@
       font-weight: 600;
     }
 
-    /* Countdown timer frosted cards */
+    /* Countdown wrapper */
     .countdown-wrapper {
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .countdown-label {
@@ -272,16 +287,127 @@
       margin-top: 6px;
     }
 
+    /* Overall timeline bar under normal countdown */
+    .timeline-bar-wrap {
+      max-width: 490px;
+      margin: 18px auto 0;
+      text-align: left;
+    }
+
+    .timeline-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 7px;
+      font-weight: 500;
+    }
+
+    .timeline-bar-header strong {
+      color: #67e8f9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+    }
+
+    .timeline-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #22d3ee 100%);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      transition: width 0.6s ease;
+      position: relative;
+    }
+
+    .timeline-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shimmer 2.2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* BIG FINAL 30-MINUTE LAUNCH TIMER */
+    .final-launch-box {
+      display: none;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 26px 22px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(6, 182, 212, 0.12) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .final-launch-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+
+    .final-big-timer {
+      font-size: clamp(3.2rem, 11vw, 4.6rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 0%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .final-launch-sub {
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .final-line-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    .final-line-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #22d3ee 100%);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.7);
+      transition: width 0.5s linear;
+    }
+
     .countdown-complete {
       display: none;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 12px;
-      padding: 12px 20px;
-      max-width: 440px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 14px;
+      padding: 16px 22px;
+      max-width: 460px;
       margin: 0 auto;
     }
 
@@ -291,19 +417,29 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin: 0 auto 32px;
-      max-width: 540px;
+      max-width: 560px;
       position: relative;
     }
 
-    .steps::before {
-      content: "";
+    .steps-track {
       position: absolute;
       top: 15px;
-      left: 16%;
-      right: 16%;
+      left: calc(100% / 6);
+      right: calc(100% / 6);
       height: 2px;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       z-index: 0;
+      overflow: hidden;
+    }
+
+    .steps-track-fill {
+      height: 100%;
+      width: 50%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #22d3ee 100%);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+      transition: width 0.6s ease;
     }
 
     .step {
@@ -316,6 +452,8 @@
     }
 
     .step-circle {
+      position: relative;
+      z-index: 2;
       width: 32px;
       height: 32px;
       border-radius: 50%;
@@ -327,19 +465,21 @@
       background: #0f172a;
       border: 1.5px solid rgba(255, 255, 255, 0.16);
       color: #64748b;
+      transition: all 0.4s ease;
     }
 
     .step.completed .step-circle {
-      background: rgba(16, 185, 129, 0.18);
+      background: #0d2f2b;
       border-color: var(--accent-emerald);
       color: #6ee7b7;
+      box-shadow: 0 0 0 3px #0f172a;
     }
 
     .step.active .step-circle {
-      background: rgba(34, 211, 238, 0.18);
+      background: #0d2b3b;
       border-color: var(--accent-cyan);
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.4);
+      box-shadow: 0 0 0 3px #0f172a, 0 0 18px rgba(34, 211, 238, 0.45);
     }
 
     .step-title {
@@ -350,10 +490,11 @@
 
     .step-status {
       font-size: 10.5px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #64748b;
+      font-variant-numeric: tabular-nums;
     }
 
     .step.completed .step-title {
@@ -403,7 +544,7 @@
         max-width: 280px;
       }
 
-      .steps::before {
+      .steps-track {
         display: none;
       }
 
@@ -433,11 +574,6 @@
     <!-- Brand Logo & Name -->
     <div class="brand">
       <div class="brand-icon" aria-hidden="true">
-        <!--
-          To use your external FoodSafe Pro logo image instead of this inline SVG,
-          replace the <svg>...</svg> block below with:
-          <img src="https://foodsafepro.onrender.com/path-to-your-logo.png" alt="FoodSafe Pro Logo" style="width: 28px; height: 28px; object-fit: contain;" />
-        -->
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M12 2.5L4.5 5.8V11.2C4.5 16.2 7.7 20.6 12 22C16.3 20.6 19.5 16.2 19.5 11.2V5.8L12 2.5Z" stroke="#34d399" stroke-width="2" stroke-linejoin="round" fill="rgba(16, 185, 129, 0.14)" />
           <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -448,9 +584,9 @@
 
     <!-- Pulsing status badge -->
     <div class="badge-row">
-      <div class="status-badge">
+      <div class="status-badge" id="statusBadge">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>System Upgrade in Progress</span>
+        <span id="statusBadgeText">System Upgrade in Progress</span>
       </div>
     </div>
 
@@ -459,57 +595,90 @@
     <p class="message">
       We are currently migrating <span class="highlight">FoodSafe Pro</span> and installing a new load balancer
       to improve speed, reliability, and security. Due to this upgrade, the site will be temporarily unavailable
-      until <span class="highlight">December 30, 2026</span>. Our newly updated website will be launching soon
-      for the <span class="highlight">New Year</span>.
+      until <span class="highlight">December 30, 2026</span>. All work finishes 30 minutes early for final launch checks.
     </p>
 
-    <!-- Live countdown timer to December 30, 2026 00:00:00 -->
+    <!-- Live countdown & dynamic timer lines -->
     <section class="countdown-wrapper" aria-label="Countdown to completion">
-      <div class="countdown-label">Estimated Return · December 30, 2026</div>
-      <div class="countdown-grid" id="countdownGrid">
-        <div class="time-card">
-          <span class="time-value" id="days">00</span>
-          <span class="time-unit">Days</span>
+      <!-- Standard Countdown -->
+      <div id="standardCountdownWrap">
+        <div class="countdown-label">Estimated Return · December 30, 2026</div>
+        <div class="countdown-grid">
+          <div class="time-card">
+            <span class="time-value" id="days">00</span>
+            <span class="time-unit">Days</span>
+          </div>
+          <div class="time-card">
+            <span class="time-value" id="hours">00</span>
+            <span class="time-unit">Hours</span>
+          </div>
+          <div class="time-card">
+            <span class="time-value" id="minutes">00</span>
+            <span class="time-unit">Minutes</span>
+          </div>
+          <div class="time-card">
+            <span class="time-value" id="seconds">00</span>
+            <span class="time-unit">Seconds</span>
+          </div>
         </div>
-        <div class="time-card">
-          <span class="time-value" id="hours">00</span>
-          <span class="time-unit">Hours</span>
-        </div>
-        <div class="time-card">
-          <span class="time-value" id="minutes">00</span>
-          <span class="time-unit">Minutes</span>
-        </div>
-        <div class="time-card">
-          <span class="time-value" id="seconds">00</span>
-          <span class="time-unit">Seconds</span>
+
+        <!-- Live Load Balancer Progress Line -->
+        <div class="timeline-bar-wrap">
+          <div class="timeline-bar-header">
+            <span>Load Balancer Setup Progress</span>
+            <strong id="lbPercentText">0%</strong>
+          </div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="lbTimelineFill"></div>
+          </div>
         </div>
       </div>
+
+      <!-- BIG FINAL 30-MINUTE LAUNCH COUNTDOWN -->
+      <div class="final-launch-box" id="finalLaunchBox">
+        <div class="final-launch-title">All Systems Ready · Launching Soon</div>
+        <div class="final-big-timer" id="finalBigTimer">30:00</div>
+        <div class="final-launch-sub">
+          This website will be accessible in <strong id="finalMinutesLabel">30 minutes</strong>.
+        </div>
+        <div class="final-line-track">
+          <div class="final-line-fill" id="finalLineFill"></div>
+        </div>
+      </div>
+
+      <!-- Completed Message -->
       <div class="countdown-complete" id="countdownComplete">
-        Final checks are underway. FoodSafe Pro will be live shortly!
+        Final checks are complete. FoodSafe Pro is going live now!
       </div>
     </section>
 
     <!-- 3-step responsive upgrade progress tracker -->
     <section class="steps" aria-label="Upgrade progress">
-      <div class="step completed">
+      <div class="steps-track" aria-hidden="true">
+        <div class="steps-track-fill" id="stepsTrackFill"></div>
+      </div>
+
+      <div class="step completed" id="step1">
         <div class="step-circle" aria-hidden="true">✓</div>
         <div class="step-meta">
           <div class="step-title">Website Migration</div>
           <div class="step-status">Completed</div>
         </div>
       </div>
-      <div class="step active">
-        <div class="step-circle" aria-hidden="true">2</div>
+
+      <div class="step active" id="step2">
+        <div class="step-circle" id="step2Circle" aria-hidden="true">2</div>
         <div class="step-meta">
           <div class="step-title">Load Balancer Setup</div>
-          <div class="step-status">In Progress</div>
+          <div class="step-status" id="step2Status">0% Complete</div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-circle" aria-hidden="true">3</div>
+
+      <div class="step" id="step3">
+        <div class="step-circle" id="step3Circle" aria-hidden="true">3</div>
         <div class="step-meta">
           <div class="step-title">New Year Launch</div>
-          <div class="step-status">Upcoming</div>
+          <div class="step-status" id="step3Status">Upcoming</div>
         </div>
       </div>
     </section>
@@ -521,52 +690,148 @@
 
   <script>
     (function () {
-      // Target date: December 30, 2026 at 00:00:00 local time
-      const targetTime = new Date(2026, 11, 30, 0, 0, 0).getTime();
+      // Configure upgrade timeline
+      const startTime = new Date(2026, 11, 26, 23, 45, 0).getTime();
+      const launchTime = new Date(2026, 11, 30, 0, 0, 0).getTime();
+      const finalWindowMs = 30 * 60 * 1000;
+      const setupCompleteTime = launchTime - finalWindowMs;
 
+      // DOM elements
       const daysEl = document.getElementById("days");
       const hoursEl = document.getElementById("hours");
       const minutesEl = document.getElementById("minutes");
       const secondsEl = document.getElementById("seconds");
-      const gridEl = document.getElementById("countdownGrid");
+
+      const standardWrap = document.getElementById("standardCountdownWrap");
+      const lbPercentText = document.getElementById("lbPercentText");
+      const lbTimelineFill = document.getElementById("lbTimelineFill");
+
+      const finalLaunchBox = document.getElementById("finalLaunchBox");
+      const finalBigTimer = document.getElementById("finalBigTimer");
+      const finalMinutesLabel = document.getElementById("finalMinutesLabel");
+      const finalLineFill = document.getElementById("finalLineFill");
       const completeEl = document.getElementById("countdownComplete");
 
-      // Format single digits with a leading zero
+      const statusBadge = document.getElementById("statusBadge");
+      const statusBadgeText = document.getElementById("statusBadgeText");
+
+      const stepsTrackFill = document.getElementById("stepsTrackFill");
+      const step2 = document.getElementById("step2");
+      const step2Circle = document.getElementById("step2Circle");
+      const step2Status = document.getElementById("step2Status");
+      const step3 = document.getElementById("step3");
+      const step3Status = document.getElementById("step3Status");
+
       function pad(value) {
         return String(value).padStart(2, "0");
       }
 
-      // Update countdown values every second
-      function updateCountdown() {
-        try {
-          const now = Date.now();
-          const remaining = targetTime - now;
+      function renderLaunchReady() {
+        standardWrap.style.display = "none";
+        finalLaunchBox.style.display = "none";
+        completeEl.style.display = "block";
 
-          if (remaining <= 0) {
-            gridEl.style.display = "none";
-            completeEl.style.display = "block";
-            return false;
-          }
+        statusBadge.classList.add("launch-mode");
+        statusBadgeText.textContent = "Launch Ready";
 
-          const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
-          const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
-          const minutes = Math.floor((remaining / (1000 * 60)) % 60);
-          const seconds = Math.floor((remaining / 1000) % 60);
+        step2.classList.remove("active");
+        step2.classList.add("completed");
+        step2Circle.textContent = "✓";
+        step2Status.textContent = "Completed (100%)";
 
-          daysEl.textContent = pad(days);
-          hoursEl.textContent = pad(hours);
-          minutesEl.textContent = pad(minutes);
-          secondsEl.textContent = pad(seconds);
-          return true;
-        } catch (err) {
-          console.error("Countdown update error:", err);
-          return false;
-        }
+        step3.classList.remove("active");
+        step3.classList.add("completed");
+        step3Status.textContent = "Live Now";
+        stepsTrackFill.style.width = "100%";
       }
 
-      if (updateCountdown()) {
+      function renderFinal30(remainingMs) {
+        standardWrap.style.display = "none";
+        completeEl.style.display = "none";
+        finalLaunchBox.style.display = "block";
+
+        const safeRemaining = Math.max(0, remainingMs);
+        const mins = Math.floor(safeRemaining / (1000 * 60));
+        const secs = Math.floor((safeRemaining / 1000) % 60);
+        finalBigTimer.textContent = `${pad(mins)}:${pad(secs)}`;
+
+        const displayMins = Math.ceil(safeRemaining / (1000 * 60));
+        finalMinutesLabel.textContent =
+          displayMins <= 1 ? "less than 1 minute" : `${displayMins} minutes`;
+
+        const windowProgress = ((finalWindowMs - safeRemaining) / finalWindowMs) * 100;
+        finalLineFill.style.width = `${Math.min(100, Math.max(0, windowProgress))}%`;
+
+        statusBadge.classList.add("launch-mode");
+        statusBadgeText.textContent = "Final Launch Countdown";
+
+        step2.classList.remove("active");
+        step2.classList.add("completed");
+        step2Circle.textContent = "✓";
+        step2Status.textContent = "Completed (100%)";
+
+        step3.classList.remove("completed");
+        step3.classList.add("active");
+        step3Status.textContent = "Launching Soon";
+
+        stepsTrackFill.style.width = `${50 + (windowProgress / 2)}%`;
+      }
+
+      function updateUI() {
+        const now = Date.now();
+        const remainingToLaunch = launchTime - now;
+
+        if (remainingToLaunch <= 0) {
+          renderLaunchReady();
+          return false;
+        }
+
+        if (remainingToLaunch <= finalWindowMs) {
+          renderFinal30(remainingToLaunch);
+          return true;
+        }
+
+        standardWrap.style.display = "block";
+        finalLaunchBox.style.display = "none";
+        completeEl.style.display = "none";
+
+        statusBadge.classList.remove("launch-mode");
+        statusBadgeText.textContent = "System Upgrade in Progress";
+
+        step2.classList.remove("completed");
+        step2.classList.add("active");
+        step2Circle.textContent = "2";
+
+        step3.classList.remove("active", "completed");
+        step3Status.textContent = "Upcoming";
+
+        const days = Math.floor(remainingToLaunch / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((remainingToLaunch / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((remainingToLaunch / (1000 * 60)) % 60);
+        const seconds = Math.floor((remainingToLaunch / 1000) % 60);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+
+        const totalSetupDuration = Math.max(1, setupCompleteTime - startTime);
+        const elapsedSetup = Math.max(0, now - startTime);
+        const rawPercent = (elapsedSetup / totalSetupDuration) * 100;
+        const clampedPercent = Math.min(99.9, Math.max(0, rawPercent));
+        const displayPercent = Math.floor(clampedPercent);
+
+        lbPercentText.textContent = `${clampedPercent.toFixed(1)}%`;
+        lbTimelineFill.style.width = `${clampedPercent}%`;
+        step2Status.textContent = `${displayPercent}% Complete`;
+
+        stepsTrackFill.style.width = `${12 + (clampedPercent / 100) * 38}%`;
+        return true;
+      }
+
+      if (updateUI()) {
         const timer = setInterval(function () {
-          if (!updateCountdown()) {
+          if (!updateUI()) {
             clearInterval(timer);
           }
         }, 1000);
