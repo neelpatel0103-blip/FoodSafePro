@@ -7,15 +7,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    /* Reset and base typography */
-    *, *::before, *::after {
+
+  <!-- ===================================================================== -->
+  <!-- MAINTENANCE & LIVE BANNER STYLES (Scoped to body.mode-maintenance)    -->
+  <!-- ===================================================================== -->
+  <style id="maintenanceStyle">
+    body.mode-maintenance,
+    body.mode-maintenance *,
+    body.mode-maintenance *::before,
+    body.mode-maintenance *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    :root {
+    body.mode-maintenance {
       --bg-dark: #0b1120;
       --card-bg: rgba(15, 23, 42, 0.58);
       --card-border: rgba(255, 255, 255, 0.09);
@@ -24,9 +30,7 @@
       --accent-blue: #3b82f6;
       --accent-cyan: #22d3ee;
       --accent-emerald: #10b981;
-    }
 
-    body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-primary);
@@ -40,8 +44,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient glowing gradient orbs */
-    .ambient-bg {
+    #maintenanceRoot {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #maintenanceRoot .ambient-bg {
       position: fixed;
       inset: 0;
       overflow: hidden;
@@ -49,15 +60,15 @@
       pointer-events: none;
     }
 
-    .orb {
+    #maintenanceRoot .orb {
       position: absolute;
       border-radius: 50%;
       filter: blur(115px);
       opacity: 0.34;
-      animation: float 16s ease-in-out infinite alternate;
+      animation: fsp-float 16s ease-in-out infinite alternate;
     }
 
-    .orb-blue {
+    #maintenanceRoot .orb-blue {
       width: 48vw;
       height: 48vw;
       max-width: 560px;
@@ -67,7 +78,7 @@
       left: -10%;
     }
 
-    .orb-emerald {
+    #maintenanceRoot .orb-emerald {
       width: 44vw;
       height: 44vw;
       max-width: 520px;
@@ -78,7 +89,7 @@
       animation-delay: -6s;
     }
 
-    .orb-cyan {
+    #maintenanceRoot .orb-cyan {
       width: 34vw;
       height: 34vw;
       max-width: 400px;
@@ -90,13 +101,12 @@
       animation-delay: -11s;
     }
 
-    @keyframes float {
+    @keyframes fsp-float {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(32px, -24px) scale(1.07); }
     }
 
-    /* Centered glassmorphism main card */
-    .notice-card {
+    #maintenanceRoot .notice-card {
       position: relative;
       z-index: 1;
       width: 100%;
@@ -113,8 +123,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Brand header */
-    .brand {
+    #maintenanceRoot .brand {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -122,7 +131,7 @@
       margin-bottom: 24px;
     }
 
-    .brand-icon {
+    #maintenanceRoot .brand-icon {
       width: 40px;
       height: 40px;
       display: flex;
@@ -134,30 +143,29 @@
       box-shadow: 0 0 20px rgba(16, 185, 129, 0.22);
     }
 
-    .brand-icon svg {
+    #maintenanceRoot .brand-icon svg {
       width: 24px;
       height: 24px;
     }
 
-    .brand-name {
+    #maintenanceRoot .brand-name {
       font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
-    .brand-name span {
+    #maintenanceRoot .brand-name span {
       background: linear-gradient(90deg, #34d399 0%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Pulsing status pill badge */
-    .badge-row {
+    #maintenanceRoot .badge-row {
       margin-bottom: 22px;
     }
 
-    .status-badge {
+    #maintenanceRoot .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -173,13 +181,13 @@
       transition: all 0.4s ease;
     }
 
-    .status-badge.launch-mode {
+    #maintenanceRoot .status-badge.launch-mode {
       background: rgba(16, 185, 129, 0.14);
       border-color: rgba(16, 185, 129, 0.4);
       color: #6ee7b7;
     }
 
-    .pulse-dot {
+    #maintenanceRoot .pulse-dot {
       position: relative;
       width: 8px;
       height: 8px;
@@ -187,30 +195,29 @@
       background-color: var(--accent-cyan);
     }
 
-    .status-badge.launch-mode .pulse-dot {
+    #maintenanceRoot .status-badge.launch-mode .pulse-dot {
       background-color: var(--accent-emerald);
     }
 
-    .pulse-dot::after {
+    #maintenanceRoot .pulse-dot::after {
       content: "";
       position: absolute;
       inset: -4px;
       border-radius: 50%;
       border: 2px solid var(--accent-cyan);
-      animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      animation: fsp-pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
     }
 
-    .status-badge.launch-mode .pulse-dot::after {
+    #maintenanceRoot .status-badge.launch-mode .pulse-dot::after {
       border-color: var(--accent-emerald);
     }
 
-    @keyframes pulseRing {
+    @keyframes fsp-pulseRing {
       0% { transform: scale(0.6); opacity: 0.9; }
       100% { transform: scale(1.9); opacity: 0; }
     }
 
-    /* Heading and body copy */
-    h1 {
+    #maintenanceRoot h1 {
       font-size: clamp(1.7rem, 4vw, 2.35rem);
       font-weight: 800;
       letter-spacing: -0.025em;
@@ -221,7 +228,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .message {
+    #maintenanceRoot .message {
       font-size: 15.5px;
       line-height: 1.72;
       color: var(--text-secondary);
@@ -229,17 +236,16 @@
       margin: 0 auto 30px;
     }
 
-    .highlight {
+    #maintenanceRoot .highlight {
       color: var(--text-primary);
       font-weight: 600;
     }
 
-    /* Countdown wrapper */
-    .countdown-wrapper {
+    #maintenanceRoot .countdown-wrapper {
       margin-bottom: 34px;
     }
 
-    .countdown-label {
+    #maintenanceRoot .countdown-label {
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.1em;
@@ -248,7 +254,7 @@
       margin-bottom: 14px;
     }
 
-    .countdown-grid {
+    #maintenanceRoot .countdown-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
@@ -256,7 +262,7 @@
       margin: 0 auto;
     }
 
-    .time-card {
+    #maintenanceRoot .time-card {
       background: rgba(255, 255, 255, 0.04);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -270,7 +276,7 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
-    .time-value {
+    #maintenanceRoot .time-value {
       font-size: clamp(1.5rem, 3.5vw, 2.1rem);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
@@ -278,7 +284,7 @@
       line-height: 1.1;
     }
 
-    .time-unit {
+    #maintenanceRoot .time-unit {
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.06em;
@@ -287,14 +293,13 @@
       margin-top: 6px;
     }
 
-    /* Overall timeline bar under normal countdown */
-    .timeline-bar-wrap {
+    #maintenanceRoot .timeline-bar-wrap {
       max-width: 490px;
       margin: 18px auto 0;
       text-align: left;
     }
 
-    .timeline-bar-header {
+    #maintenanceRoot .timeline-bar-header {
       display: flex;
       justify-content: space-between;
       font-size: 11.5px;
@@ -303,12 +308,12 @@
       font-weight: 500;
     }
 
-    .timeline-bar-header strong {
+    #maintenanceRoot .timeline-bar-header strong {
       color: #67e8f9;
       font-variant-numeric: tabular-nums;
     }
 
-    .timeline-track {
+    #maintenanceRoot .timeline-track {
       width: 100%;
       height: 8px;
       border-radius: 999px;
@@ -318,7 +323,7 @@
       position: relative;
     }
 
-    .timeline-fill {
+    #maintenanceRoot .timeline-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
@@ -328,21 +333,21 @@
       position: relative;
     }
 
-    .timeline-fill::after {
+    #maintenanceRoot .timeline-fill::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-      animation: shimmer 2.2s infinite;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: fsp-shimmer 2.2s infinite;
     }
 
-    @keyframes shimmer {
+    @keyframes fsp-shimmer {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(100%); }
     }
 
-    /* BIG FINAL 30-MINUTE LAUNCH TIMER */
-    .final-launch-box {
+    /* Final 30-Minute Launch Timer */
+    #maintenanceRoot .final-launch-box {
       display: none;
       max-width: 500px;
       margin: 0 auto;
@@ -353,7 +358,7 @@
       box-shadow: 0 0 36px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    .final-launch-title {
+    #maintenanceRoot .final-launch-title {
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -362,7 +367,7 @@
       margin-bottom: 10px;
     }
 
-    .final-big-timer {
+    #maintenanceRoot .final-big-timer {
       font-size: clamp(3.2rem, 11vw, 4.6rem);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
@@ -374,13 +379,13 @@
       margin-bottom: 14px;
     }
 
-    .final-launch-sub {
+    #maintenanceRoot .final-launch-sub {
       font-size: 14px;
       color: #e2e8f0;
       margin-bottom: 16px;
     }
 
-    .final-line-track {
+    #maintenanceRoot .final-line-track {
       width: 100%;
       height: 10px;
       border-radius: 999px;
@@ -389,30 +394,125 @@
       border: 1px solid rgba(52, 211, 153, 0.25);
     }
 
-    .final-line-fill {
+    #maintenanceRoot .final-line-fill {
       height: 100%;
-      width: 100%;
+      width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #34d399 0%, #22d3ee 100%);
       box-shadow: 0 0 14px rgba(52, 211, 153, 0.7);
       transition: width 0.5s linear;
     }
 
-    .countdown-complete {
-      display: none;
-      font-size: 15px;
-      font-weight: 600;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      border-radius: 14px;
-      padding: 16px 22px;
-      max-width: 460px;
-      margin: 0 auto;
+    #maintenanceRoot .banner-window-status {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* 3-step horizontal/responsive upgrade progress tracker */
-    .steps {
+    #maintenanceRoot .banner-window-status strong {
+      color: #67e8f9;
+    }
+
+    /* 24-Hour (1-Day) Live Banner */
+    #maintenanceRoot .live-banner-box {
+      display: none;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.18) 0%, rgba(14, 116, 144, 0.18) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      box-shadow: 0 0 42px rgba(16, 185, 129, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    #maintenanceRoot .live-banner-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    #maintenanceRoot .live-timer-display {
+      font-size: clamp(2.4rem, 8vw, 3.5rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #ffffff 0%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    #maintenanceRoot .live-timer-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 14px;
+    }
+
+    #maintenanceRoot .live-banner-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #d1fae5;
+      margin-bottom: 22px;
+    }
+
+    #maintenanceRoot .visit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+      color: #062118;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    #maintenanceRoot .visit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(16, 185, 129, 0.5);
+      filter: brightness(1.06);
+    }
+
+    #maintenanceRoot .visit-btn:active {
+      transform: translateY(0);
+    }
+
+    #maintenanceRoot .banner-expire-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #maintenanceRoot .banner-expire-note strong {
+      color: #6ee7b7;
+    }
+
+    /* 3-step upgrade progress tracker */
+    #maintenanceRoot .steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
@@ -421,7 +521,7 @@
       position: relative;
     }
 
-    .steps-track {
+    #maintenanceRoot .steps-track {
       position: absolute;
       top: 15px;
       left: calc(100% / 6);
@@ -433,7 +533,7 @@
       overflow: hidden;
     }
 
-    .steps-track-fill {
+    #maintenanceRoot .steps-track-fill {
       height: 100%;
       width: 50%;
       border-radius: 999px;
@@ -442,7 +542,7 @@
       transition: width 0.6s ease;
     }
 
-    .step {
+    #maintenanceRoot .step {
       position: relative;
       z-index: 1;
       display: flex;
@@ -451,7 +551,7 @@
       gap: 8px;
     }
 
-    .step-circle {
+    #maintenanceRoot .step-circle {
       position: relative;
       z-index: 2;
       width: 32px;
@@ -468,27 +568,27 @@
       transition: all 0.4s ease;
     }
 
-    .step.completed .step-circle {
+    #maintenanceRoot .step.completed .step-circle {
       background: #0d2f2b;
       border-color: var(--accent-emerald);
       color: #6ee7b7;
       box-shadow: 0 0 0 3px #0f172a;
     }
 
-    .step.active .step-circle {
+    #maintenanceRoot .step.active .step-circle {
       background: #0d2b3b;
       border-color: var(--accent-cyan);
       color: #ffffff;
       box-shadow: 0 0 0 3px #0f172a, 0 0 18px rgba(34, 211, 238, 0.45);
     }
 
-    .step-title {
+    #maintenanceRoot .step-title {
       font-size: 12.5px;
       font-weight: 600;
       color: #94a3b8;
     }
 
-    .step-status {
+    #maintenanceRoot .step-status {
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -497,24 +597,23 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .step.completed .step-title {
+    #maintenanceRoot .step.completed .step-title {
       color: #e2e8f0;
     }
 
-    .step.completed .step-status {
+    #maintenanceRoot .step.completed .step-status {
       color: #34d399;
     }
 
-    .step.active .step-title {
+    #maintenanceRoot .step.active .step-title {
       color: var(--text-primary);
     }
 
-    .step.active .step-status {
+    #maintenanceRoot .step.active .step-status {
       color: #22d3ee;
     }
 
-    /* Footer */
-    .footer {
+    #maintenanceRoot .footer {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 22px;
       font-size: 13.5px;
@@ -522,187 +621,583 @@
       line-height: 1.5;
     }
 
-    /* Mobile responsiveness */
     @media (max-width: 540px) {
-      .notice-card {
+      #maintenanceRoot .notice-card {
         padding: 36px 20px;
         border-radius: 20px;
       }
 
-      .countdown-grid {
+      #maintenanceRoot .countdown-grid {
         gap: 8px;
       }
 
-      .time-card {
+      #maintenanceRoot .time-card {
         padding: 12px 4px;
       }
 
-      .steps {
+      #maintenanceRoot .steps {
         grid-template-columns: 1fr;
         gap: 14px;
         text-align: left;
         max-width: 280px;
       }
 
-      .steps-track {
+      #maintenanceRoot .steps-track {
         display: none;
       }
 
-      .step {
+      #maintenanceRoot .step {
         flex-direction: row;
         gap: 12px;
       }
 
-      .step-meta {
+      #maintenanceRoot .step-meta {
         display: flex;
         flex-direction: column;
         gap: 2px;
       }
     }
   </style>
+
+  <!-- ===================================================================== -->
+  <!-- GATEWAY STYLES (Scoped to body.mode-gateway)                          -->
+  <!-- ===================================================================== -->
+  <style id="gatewayStyle">
+    body.mode-gateway,
+    body.mode-gateway * {
+      box-sizing: border-box;
+    }
+
+    body.mode-gateway {
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #1d2b24;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(52, 120, 79, .10), transparent 38%),
+        linear-gradient(145deg, #f5f7f4 0%, #eef4f0 100%);
+      overflow-x: hidden;
+    }
+
+    #gatewayCard.card {
+      width: min(520px, 100%);
+      padding: clamp(30px, 7vw, 42px);
+      border: 1px solid #d9e3dc;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .98);
+      text-align: center;
+      box-shadow:
+        0 22px 60px rgba(24, 49, 32, .10),
+        0 2px 8px rgba(24, 49, 32, .04);
+    }
+
+    #gatewayCard .brand {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+    }
+
+    #gatewayCard .brand-logo {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff6d8;
+      color: #c68517;
+      border: 1px solid #ead9a5;
+      box-shadow: 0 8px 20px rgba(150, 105, 20, .10);
+    }
+
+    #gatewayCard .brand-logo svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    #gatewayCard .brand-copy {
+      text-align: left;
+    }
+
+    #gatewayCard .brand-name {
+      display: block;
+      color: #1d2b24;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    #gatewayCard .brand-tagline {
+      display: block;
+      margin-top: 3px;
+      color: #7a8781;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    #gatewayCard .preview-badge {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 5px 10px;
+      border: 1px solid #d8e6da;
+      border-radius: 999px;
+      color: #397453;
+      background: #f2f8f3;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    #gatewayCard .icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff8df;
+      color: #ca8a16;
+      border: 1px solid #eadca7;
+      box-shadow: 0 8px 20px rgba(150, 105, 20, .10);
+      font-size: 34px;
+      font-weight: 800;
+    }
+
+    #gatewayCard .icon.crash {
+      color: #a13a35;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .9), transparent 42%),
+        linear-gradient(145deg, #fff4f2, #f9ddd9);
+      border: 1px solid #efc5c1;
+      box-shadow:
+        0 14px 32px rgba(165, 67, 63, .16),
+        inset 0 1px 0 rgba(255, 255, 255, .8);
+      position: relative;
+    }
+
+    #gatewayCard .icon.crash::after {
+      position: absolute;
+      inset: -7px;
+      border: 1px solid rgba(159, 56, 52, .12);
+      border-radius: 30px;
+      content: "";
+      pointer-events: none;
+      animation: gw-warning-wave 2.2s ease-out infinite;
+    }
+
+    #gatewayCard .icon.crash svg {
+      width: 42px;
+      height: 42px;
+      filter: drop-shadow(0 4px 6px rgba(159, 56, 52, .16));
+      animation: gw-warning-breathe 2.2s ease-in-out infinite;
+    }
+
+    @keyframes gw-warning-wave {
+      0% { transform: scale(.92); opacity: .65; }
+      70%, 100% { transform: scale(1.24); opacity: 0; }
+    }
+
+    @keyframes gw-warning-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    #gatewayCard h1 {
+      margin: 0;
+      font-size: clamp(24px, 5vw, 30px);
+      font-weight: 750;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+      color: #1d2b24;
+    }
+
+    #gatewayCard p {
+      margin: 14px 0 0;
+      font-size: 14px;
+      line-height: 1.7;
+      padding: 16px 18px;
+      border: 1px solid #cfe1f5;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    #gatewayCard p.danger {
+      border-color: #f3c6c3;
+      background: #fdf0ef;
+      color: #9f3834;
+    }
+
+    #gatewayCard .notice-label {
+      margin: 22px 0 10px;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    #gatewayCard #countdownSection {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border: 1px solid #ead9a5;
+      border-radius: 14px;
+      background: #fff8df;
+    }
+
+    #gatewayCard .countdown {
+      margin: 12px 0 4px;
+      color: #6d4300;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #gatewayCard .countdown-label {
+      color: #7e642e;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    #gatewayCard .progress {
+      height: 6px;
+      margin: 16px 0 0;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eadca7;
+    }
+
+    #gatewayCard .progress-bar {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: #b4690e;
+      transition: width 1s linear;
+    }
+
+    #gatewayCard .action {
+      display: inline-flex;
+      min-height: 46px;
+      width: 100%;
+      padding: 0 18px;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 10px;
+      color: #fff;
+      background: #2563eb;
+      font: 700 13px Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    #gatewayCard .action svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+    }
+
+    #gatewayCard .action:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, .18);
+    }
+
+    #gatewayCard .action:focus-visible {
+      outline: 3px solid rgba(57, 116, 83, .25);
+      outline-offset: 3px;
+    }
+
+    #gatewayCard .meta {
+      min-height: 18px;
+      margin-top: 18px;
+      color: #718079;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    #gatewayCard .spinner {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 22px;
+      border: 4px solid #dce8df;
+      border-top-color: #397453;
+      border-radius: 50%;
+      animation: gw-spin .85s linear infinite;
+    }
+
+    @keyframes gw-spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 560px) {
+      body.mode-gateway { padding: 14px; }
+      #gatewayCard.card {
+        padding: 30px 22px;
+        border-radius: 22px;
+      }
+      #gatewayCard .brand { margin-bottom: 26px; }
+      #gatewayCard .brand-name { font-size: 17px; }
+      #gatewayCard .icon { width: 76px; height: 76px; }
+    }
+
+    .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #gatewayCard .spinner { animation: none; }
+      #gatewayCard .progress-bar { transition: none; }
+      #gatewayCard .action { transition: none; }
+      #gatewayCard .icon.crash::after,
+      #gatewayCard .icon.crash svg {
+        animation: none;
+      }
+    }
+  </style>
 </head>
-<body>
-  <!-- Subtle ambient glowing gradient orbs -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-blue"></div>
-    <div class="orb orb-emerald"></div>
-    <div class="orb orb-cyan"></div>
+<body class="mode-maintenance">
+  <!-- ===================================================================== -->
+  <!-- MAINTENANCE & LIVE BANNER ROOT (Removed automatically on expiry)      -->
+  <!-- ===================================================================== -->
+  <div id="maintenanceRoot">
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-blue"></div>
+      <div class="orb orb-emerald"></div>
+      <div class="orb orb-cyan"></div>
+    </div>
+
+    <main class="notice-card">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.5L4.5 5.8V11.2C4.5 16.2 7.7 20.6 12 22C16.3 20.6 19.5 16.2 19.5 11.2V5.8L12 2.5Z" stroke="#34d399" stroke-width="2" stroke-linejoin="round" fill="rgba(16, 185, 129, 0.14)" />
+            <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-name">FoodSafe <span>Pro</span></div>
+      </div>
+
+      <div class="badge-row">
+        <div class="status-badge" id="statusBadge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="statusBadgeText">System Upgrade in Progress</span>
+        </div>
+      </div>
+
+      <h1 id="maintenanceHeading">We Are Upgrading Our Official Website</h1>
+
+      <p class="message" id="maintenanceMessage">
+        We are currently migrating <span class="highlight">FoodSafe Pro</span> and installing a new load balancer
+        to improve speed, reliability, and security. Due to this upgrade, the site will be temporarily unavailable
+        until <span class="highlight">December 30, 2026</span>. All work finishes 30 minutes early for final launch checks.
+      </p>
+
+      <section class="countdown-wrapper" aria-label="Upgrade and launch countdown">
+        <!-- Phase 1: Installation & Load Balancer Setup Countdown -->
+        <div id="standardCountdownWrap">
+          <div class="countdown-label">Estimated Return · December 30, 2026</div>
+          <div class="countdown-grid">
+            <div class="time-card">
+              <span class="time-value" id="days">00</span>
+              <span class="time-unit">Days</span>
+            </div>
+            <div class="time-card">
+              <span class="time-value" id="hours">00</span>
+              <span class="time-unit">Hours</span>
+            </div>
+            <div class="time-card">
+              <span class="time-value" id="minutes">00</span>
+              <span class="time-unit">Minutes</span>
+            </div>
+            <div class="time-card">
+              <span class="time-value" id="seconds">00</span>
+              <span class="time-unit">Seconds</span>
+            </div>
+          </div>
+
+          <div class="timeline-bar-wrap">
+            <div class="timeline-bar-header">
+              <span>Load Balancer Setup Progress</span>
+              <strong id="lbPercentText">0.0%</strong>
+            </div>
+            <div class="timeline-track">
+              <div class="timeline-fill" id="lbTimelineFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 2: Final 30-Minute Launch Timer -->
+        <div class="final-launch-box" id="finalLaunchBox">
+          <div class="final-launch-title">All Tasks Complete · Final 30-Minute Launch Checks</div>
+          <div class="final-big-timer" id="finalBigTimer">30:00</div>
+          <div class="final-launch-sub">
+            Going live in <strong id="finalMinutesLabel">30 minutes</strong>.
+          </div>
+          <div class="final-line-track">
+            <div class="final-line-fill" id="finalLineFill"></div>
+          </div>
+          <div class="banner-window-status">
+            24-hour live banner window anchored from setup completion · expires in <strong id="preBannerRemaining">24h 30m 00s</strong>
+          </div>
+        </div>
+
+        <!-- Phase 3: 24-Hour (1-Day) Live Banner -->
+        <div class="live-banner-box" id="liveBannerBox">
+          <div class="live-banner-kicker">1-Day Live Launch Banner</div>
+          <div class="live-timer-label">Banner Removal Countdown</div>
+          <div class="live-timer-display" id="liveCountdownHHMMSS">24:00:00</div>
+          <p class="live-banner-text">
+            FoodSafe Pro is officially live. Enter the gateway now or wait for this banner to be removed automatically after 24 hours.
+          </p>
+          <button type="button" class="visit-btn" id="visitWebsiteBtn">
+            <span>Visit Website Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="banner-expire-note">
+            Permanent gateway activates automatically in <strong id="bannerExpireReadable">24h 00m 00s</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-step upgrade progress tracker -->
+      <section class="steps" aria-label="Upgrade progress">
+        <div class="steps-track" aria-hidden="true">
+          <div class="steps-track-fill" id="stepsTrackFill"></div>
+        </div>
+
+        <div class="step completed" id="step1">
+          <div class="step-circle" aria-hidden="true">&#10003;</div>
+          <div class="step-meta">
+            <div class="step-title">Website Migration</div>
+            <div class="step-status">Completed</div>
+          </div>
+        </div>
+
+        <div class="step active" id="step2">
+          <div class="step-circle" id="step2Circle" aria-hidden="true">2</div>
+          <div class="step-meta">
+            <div class="step-title">Load Balancer Setup</div>
+            <div class="step-status" id="step2Status">0% Complete</div>
+          </div>
+        </div>
+
+        <div class="step" id="step3">
+          <div class="step-circle" id="step3Circle" aria-hidden="true">3</div>
+          <div class="step-meta">
+            <div class="step-title">Live Launch</div>
+            <div class="step-status" id="step3Status">Upcoming</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Thank you for your patience and continued support. — FoodSafe Pro Team
+      </footer>
+    </main>
   </div>
 
-  <!-- Centered glassmorphism maintenance notice card -->
-  <main class="notice-card">
-    <!-- Brand Logo & Name -->
+  <!-- ===================================================================== -->
+  <!-- PERMANENT GATEWAY ROOT (index4)                                       -->
+  <!-- ===================================================================== -->
+  <main id="gatewayCard" class="card hidden" aria-live="polite">
     <div class="brand">
-      <div class="brand-icon" aria-hidden="true">
+      <span class="brand-logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2.5L4.5 5.8V11.2C4.5 16.2 7.7 20.6 12 22C16.3 20.6 19.5 16.2 19.5 11.2V5.8L12 2.5Z" stroke="#34d399" stroke-width="2" stroke-linejoin="round" fill="rgba(16, 185, 129, 0.14)" />
-          <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M12 2.25 20 5v5.45c0 5.1-3.25 9.2-8 11.3-4.75-2.1-8-6.2-8-11.3V5l8-2.75Z" fill="currentColor" opacity=".95"/>
+          <path d="M8.4 12.15 10.65 14.4 15.9 9.15" stroke="#174b37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </div>
-      <div class="brand-name">FoodSafe <span>Pro</span></div>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">FOODSAFEPRO</span>
+        <span class="brand-tagline">Reliable access gateway</span>
+      </span>
     </div>
 
-    <!-- Pulsing status badge -->
-    <div class="badge-row">
-      <div class="status-badge" id="statusBadge">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span id="statusBadgeText">System Upgrade in Progress</span>
+    <div id="previewBadge" class="preview-badge hidden">Preview mode</div>
+    <div id="checkingIcon" class="spinner" aria-hidden="true"></div>
+    <div id="noticeIcon" class="icon hidden" aria-hidden="true">!</div>
+    <div id="crashIcon" class="icon crash hidden" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 5 43 39H5L24 5Z" fill="currentColor" opacity=".12"/>
+        <path d="M24 5 43 39H5L24 5Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M24 17v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="24" cy="34" r="2.25" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <h1 id="title">Opening the available website</h1>
+    <div id="noticeLabel" class="notice-label">NOTICE</div>
+    <p id="message">FoodSafePro is selecting the available website.</p>
+
+    <div id="countdownSection" class="hidden">
+      <div id="countdownLabel" class="countdown-label">Seconds until redirect</div>
+      <div id="countdown" class="countdown">30</div>
+      <div class="progress">
+        <div id="progressBar" class="progress-bar"></div>
       </div>
     </div>
 
-    <h1>We Are Upgrading Our Official Website</h1>
-
-    <p class="message">
-      We are currently migrating <span class="highlight">FoodSafe Pro</span> and installing a new load balancer
-      to improve speed, reliability, and security. Due to this upgrade, the site will be temporarily unavailable
-      until <span class="highlight">December 30, 2026</span>. All work finishes 30 minutes early for final launch checks.
-    </p>
-
-    <!-- Live countdown & dynamic timer lines -->
-    <section class="countdown-wrapper" aria-label="Countdown to completion">
-      <!-- Standard Countdown -->
-      <div id="standardCountdownWrap">
-        <div class="countdown-label">Estimated Return · December 30, 2026</div>
-        <div class="countdown-grid">
-          <div class="time-card">
-            <span class="time-value" id="days">00</span>
-            <span class="time-unit">Days</span>
-          </div>
-          <div class="time-card">
-            <span class="time-value" id="hours">00</span>
-            <span class="time-unit">Hours</span>
-          </div>
-          <div class="time-card">
-            <span class="time-value" id="minutes">00</span>
-            <span class="time-unit">Minutes</span>
-          </div>
-          <div class="time-card">
-            <span class="time-value" id="seconds">00</span>
-            <span class="time-unit">Seconds</span>
-          </div>
-        </div>
-
-        <!-- Live Load Balancer Progress Line -->
-        <div class="timeline-bar-wrap">
-          <div class="timeline-bar-header">
-            <span>Load Balancer Setup Progress</span>
-            <strong id="lbPercentText">0%</strong>
-          </div>
-          <div class="timeline-track">
-            <div class="timeline-fill" id="lbTimelineFill"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BIG FINAL 30-MINUTE LAUNCH COUNTDOWN -->
-      <div class="final-launch-box" id="finalLaunchBox">
-        <div class="final-launch-title">All Systems Ready · Launching Soon</div>
-        <div class="final-big-timer" id="finalBigTimer">30:00</div>
-        <div class="final-launch-sub">
-          This website will be accessible in <strong id="finalMinutesLabel">30 minutes</strong>.
-        </div>
-        <div class="final-line-track">
-          <div class="final-line-fill" id="finalLineFill"></div>
-        </div>
-      </div>
-
-      <!-- Completed Message -->
-      <div class="countdown-complete" id="countdownComplete">
-        Final checks are complete. FoodSafe Pro is going live now!
-      </div>
-    </section>
-
-    <!-- 3-step responsive upgrade progress tracker -->
-    <section class="steps" aria-label="Upgrade progress">
-      <div class="steps-track" aria-hidden="true">
-        <div class="steps-track-fill" id="stepsTrackFill"></div>
-      </div>
-
-      <div class="step completed" id="step1">
-        <div class="step-circle" aria-hidden="true">✓</div>
-        <div class="step-meta">
-          <div class="step-title">Website Migration</div>
-          <div class="step-status">Completed</div>
-        </div>
-      </div>
-
-      <div class="step active" id="step2">
-        <div class="step-circle" id="step2Circle" aria-hidden="true">2</div>
-        <div class="step-meta">
-          <div class="step-title">Load Balancer Setup</div>
-          <div class="step-status" id="step2Status">0% Complete</div>
-        </div>
-      </div>
-
-      <div class="step" id="step3">
-        <div class="step-circle" id="step3Circle" aria-hidden="true">3</div>
-        <div class="step-meta">
-          <div class="step-title">New Year Launch</div>
-          <div class="step-status" id="step3Status">Upcoming</div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      Thank you for your patience and continued support. — FoodSafe Pro Team
-    </footer>
+    <a id="action" class="action hidden" href="#" aria-label="Check availability">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 11a8 8 0 1 0-2.34 5.66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 5v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <div id="meta" class="meta"></div>
   </main>
 
   <script>
     (function () {
-      // Configure upgrade timeline
-      const startTime = new Date(2026, 11, 26, 23, 45, 0).getTime();
-      const launchTime = new Date(2026, 11, 30, 0, 0, 0).getTime();
+      // =====================================================================
+      // LIFECYCLE TIMELINE CONFIGURATION
+      // =====================================================================
+      const startTime = Date.parse("2026-12-26T23:45:00-05:00");
+      const launchTime = Date.parse("2026-12-30T00:00:00-05:00");
       const finalWindowMs = 30 * 60 * 1000;
+      const bannerDurationMs = 24 * 60 * 60 * 1000;
+
+      // All installation/setup tasks finish 30 minutes before launchTime
+      // (2026-12-29T23:30:00-05:00)
       const setupCompleteTime = launchTime - finalWindowMs;
 
-      // DOM elements
+      // 24-hour live banner is anchored to setupCompleteTime and expires at
+      // 2026-12-30T23:30:00-05:00
+      const bannerStartTime = setupCompleteTime;
+      const bannerExpireTime = bannerStartTime + bannerDurationMs;
+
+      // =====================================================================
+      // GATEWAY CONFIGURATION (index4)
+      // =====================================================================
+      const EDGE_FUNCTION_URL = "https://uuurznggzieuypzozcwr.supabase.co/functions/v1/site-health";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-KL41isASOdSoO6ItFjeKg_aW7OgfZC";
+      const PRIMARY_URL = "https://app1-foodsafepro.onrender.com";
+      const SECONDARY_URL = "https://app2-foodsafepro.onrender.com";
+      const FAILOVER_SECONDS = 30;
+      const ASSIGNMENT_COOKIE = "fsp_gateway_assignment";
+      const ASSIGNMENT_DAYS = 30;
+      const previewMode = new URLSearchParams(window.location.search).get("preview");
+
+      // Maintenance DOM references
       const daysEl = document.getElementById("days");
       const hoursEl = document.getElementById("hours");
       const minutesEl = document.getElementById("minutes");
       const secondsEl = document.getElementById("seconds");
 
-      const standardWrap = document.getElementById("standardCountdownWrap");
+      const standardCountdownWrap = document.getElementById("standardCountdownWrap");
       const lbPercentText = document.getElementById("lbPercentText");
       const lbTimelineFill = document.getElementById("lbTimelineFill");
 
@@ -710,60 +1205,326 @@
       const finalBigTimer = document.getElementById("finalBigTimer");
       const finalMinutesLabel = document.getElementById("finalMinutesLabel");
       const finalLineFill = document.getElementById("finalLineFill");
-      const completeEl = document.getElementById("countdownComplete");
+      const preBannerRemaining = document.getElementById("preBannerRemaining");
+
+      const liveBannerBox = document.getElementById("liveBannerBox");
+      const liveCountdownHHMMSS = document.getElementById("liveCountdownHHMMSS");
+      const bannerExpireReadable = document.getElementById("bannerExpireReadable");
+      const visitWebsiteBtn = document.getElementById("visitWebsiteBtn");
 
       const statusBadge = document.getElementById("statusBadge");
       const statusBadgeText = document.getElementById("statusBadgeText");
+      const maintenanceHeading = document.getElementById("maintenanceHeading");
+      const maintenanceMessage = document.getElementById("maintenanceMessage");
 
       const stepsTrackFill = document.getElementById("stepsTrackFill");
       const step2 = document.getElementById("step2");
       const step2Circle = document.getElementById("step2Circle");
       const step2Status = document.getElementById("step2Status");
       const step3 = document.getElementById("step3");
+      const step3Circle = document.getElementById("step3Circle");
       const step3Status = document.getElementById("step3Status");
+
+      // Gateway DOM references
+      const ui = {
+        gatewayCard: document.getElementById("gatewayCard"),
+        checkingIcon: document.getElementById("checkingIcon"),
+        noticeIcon: document.getElementById("noticeIcon"),
+        crashIcon: document.getElementById("crashIcon"),
+        title: document.getElementById("title"),
+        message: document.getElementById("message"),
+        noticeLabel: document.getElementById("noticeLabel"),
+        countdownSection: document.getElementById("countdownSection"),
+        countdown: document.getElementById("countdown"),
+        countdownLabel: document.getElementById("countdownLabel"),
+        progressBar: document.getElementById("progressBar"),
+        action: document.getElementById("action"),
+        meta: document.getElementById("meta"),
+        previewBadge: document.getElementById("previewBadge")
+      };
+
+      let activeTimer = null;
+      let lifecycleInterval = null;
+      let gatewayStarted = false;
 
       function pad(value) {
         return String(value).padStart(2, "0");
       }
 
-      function renderLaunchReady() {
-        standardWrap.style.display = "none";
-        finalLaunchBox.style.display = "none";
-        completeEl.style.display = "block";
-
-        statusBadge.classList.add("launch-mode");
-        statusBadgeText.textContent = "Launch Ready";
-
-        step2.classList.remove("active");
-        step2.classList.add("completed");
-        step2Circle.textContent = "✓";
-        step2Status.textContent = "Completed (100%)";
-
-        step3.classList.remove("active");
-        step3.classList.add("completed");
-        step3Status.textContent = "Live Now";
-        stepsTrackFill.style.width = "100%";
+      function formatHMS(ms) {
+        const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        return `${pad(h)}:${pad(m)}:${pad(s)}`;
       }
 
-      function renderFinal30(remainingMs) {
-        standardWrap.style.display = "none";
-        completeEl.style.display = "none";
+      function clearGatewayTimer() {
+        if (activeTimer) {
+          clearInterval(activeTimer);
+          activeTimer = null;
+        }
+      }
+
+      function buildTargetUrl(baseUrl) {
+        return new URL(baseUrl).toString();
+      }
+
+      async function fetchAvailability() {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+
+        try {
+          const headers = {
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          };
+
+          const [primaryResponse, secondaryResponse] = await Promise.all([
+            fetch(
+              `${EDGE_FUNCTION_URL}?target=primary&t=${Date.now()}`,
+              { cache: "no-store", signal: controller.signal, headers }
+            ),
+            fetch(
+              `${EDGE_FUNCTION_URL}?target=secondary&t=${Date.now()}`,
+              { cache: "no-store", signal: controller.signal, headers }
+            )
+          ]);
+
+          if (!primaryResponse.ok || !secondaryResponse.ok) {
+            throw new Error("Gateway health check failed");
+          }
+
+          const [primary, secondary] = await Promise.all([
+            primaryResponse.json(),
+            secondaryResponse.json()
+          ]);
+
+          return {
+            primary: primary.available === true,
+            secondary: secondary.available === true
+          };
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      function redirectImmediately(baseUrl) {
+        clearGatewayTimer();
+        window.location.replace(buildTargetUrl(baseUrl));
+      }
+
+      function getBalancedTarget() {
+        const saved = document.cookie
+          .split("; ")
+          .find(cookie => cookie.startsWith(`${ASSIGNMENT_COOKIE}=`))
+          ?.split("=")[1];
+
+        if (saved === "primary" || saved === "secondary") {
+          return saved;
+        }
+
+        const assigned = Math.random() < .5 ? "primary" : "secondary";
+        const expires = new Date();
+        expires.setDate(expires.getDate() + ASSIGNMENT_DAYS);
+        document.cookie =
+          `${ASSIGNMENT_COOKIE}=${assigned}; ` +
+          `expires=${expires.toUTCString()}; ` +
+          "path=/; SameSite=Lax; Secure";
+        return assigned;
+      }
+
+      function showFailoverNotice(preview = false) {
+        clearGatewayTimer();
+        ui.gatewayCard.classList.remove("hidden");
+        ui.checkingIcon.classList.add("hidden");
+        ui.noticeIcon.classList.remove("hidden");
+        ui.crashIcon.classList.add("hidden");
+        ui.title.textContent = "Primary website unavailable";
+        ui.noticeLabel.textContent = "NOTICE";
+        ui.message.classList.remove("danger");
+        ui.message.textContent =
+          "The primary website is currently unavailable. You will be redirected to the secondary website automatically.";
+        ui.countdownSection.classList.remove("hidden");
+        ui.action.classList.add("hidden");
+        ui.action.onclick = null;
+        ui.meta.textContent = "Temporary secondary access";
+        ui.previewBadge.classList.toggle("hidden", !preview);
+
+        let remaining = FAILOVER_SECONDS;
+        ui.countdown.textContent = remaining;
+        ui.progressBar.style.width = "100%";
+
+        activeTimer = setInterval(() => {
+          remaining -= 1;
+          ui.countdown.textContent = Math.max(0, remaining);
+          ui.progressBar.style.width = `${Math.max(0, (remaining / FAILOVER_SECONDS) * 100)}%`;
+
+          if (remaining <= 0) {
+            clearGatewayTimer();
+            if (!preview) {
+              redirectImmediately(SECONDARY_URL);
+            } else {
+              ui.countdown.textContent = "0";
+              ui.countdownLabel.textContent = "Preview paused";
+              ui.meta.textContent = "Preview only - no redirect performed";
+            }
+          }
+        }, 1000);
+      }
+
+      function showSystemCrash() {
+        clearGatewayTimer();
+        ui.gatewayCard.classList.remove("hidden");
+        ui.checkingIcon.classList.add("hidden");
+        ui.noticeIcon.classList.add("hidden");
+        ui.crashIcon.classList.remove("hidden");
+        ui.title.textContent = "SYSTEM DOWN";
+        ui.noticeLabel.textContent = "SYSTEM STATUS";
+        ui.message.classList.add("danger");
+        ui.message.textContent =
+          "Both websites are temporarily unavailable. Please check again when service is restored.";
+        ui.countdownSection.classList.add("hidden");
+        ui.action.classList.remove("hidden");
+        ui.action.href = "#";
+        ui.action.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.34 5.66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20 5v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `;
+        ui.action.setAttribute("aria-label", "Check availability");
+        ui.action.onclick = event => {
+          event.preventDefault();
+          runGateway();
+        };
+        ui.meta.textContent = "Manual check · No automatic requests";
+      }
+
+      async function runGateway() {
+        clearGatewayTimer();
+        ui.gatewayCard.classList.remove("hidden");
+        ui.checkingIcon.classList.remove("hidden");
+        ui.noticeIcon.classList.add("hidden");
+        ui.crashIcon.classList.add("hidden");
+        ui.title.textContent = "Opening the available website";
+        ui.noticeLabel.textContent = "NOTICE";
+        ui.message.classList.remove("danger");
+        ui.message.textContent = "FoodSafePro is selecting the available website.";
+        ui.countdownSection.classList.add("hidden");
+        ui.action.classList.add("hidden");
+        ui.action.onclick = null;
+        ui.meta.textContent = "";
+
+        if (previewMode === "primary-down") {
+          showFailoverNotice(true);
+          return;
+        }
+
+        let availability;
+        try {
+          availability = await fetchAvailability();
+        } catch {
+          availability = { primary: false, secondary: false };
+        }
+
+        if (availability.primary && availability.secondary) {
+          redirectImmediately(
+            getBalancedTarget() === "primary" ? PRIMARY_URL : SECONDARY_URL
+          );
+        } else if (availability.primary) {
+          redirectImmediately(PRIMARY_URL);
+        } else if (availability.secondary) {
+          showFailoverNotice();
+        } else {
+          showSystemCrash();
+        }
+      }
+
+      function removeMaintenanceAndEnterGateway() {
+        if (lifecycleInterval) {
+          clearInterval(lifecycleInterval);
+          lifecycleInterval = null;
+        }
+
+        const maintenanceRoot = document.getElementById("maintenanceRoot");
+        const maintenanceStyle = document.getElementById("maintenanceStyle");
+        if (maintenanceRoot) maintenanceRoot.remove();
+        if (maintenanceStyle) maintenanceStyle.remove();
+
+        document.body.className = "mode-gateway";
+        document.title = "FoodSafePro Gateway";
+
+        if (!gatewayStarted) {
+          gatewayStarted = true;
+          runGateway();
+        }
+      }
+
+      function renderSetupPhase(now) {
+        standardCountdownWrap.style.display = "block";
+        finalLaunchBox.style.display = "none";
+        liveBannerBox.style.display = "none";
+
+        statusBadge.classList.remove("launch-mode");
+        statusBadgeText.textContent = "System Upgrade in Progress";
+        maintenanceHeading.textContent = "We Are Upgrading Our Official Website";
+        maintenanceMessage.innerHTML =
+          'We are currently migrating <span class="highlight">FoodSafe Pro</span> and installing a new load balancer ' +
+          'to improve speed, reliability, and security. Due to this upgrade, the site will be temporarily unavailable ' +
+          'until <span class="highlight">December 30, 2026</span>. All work finishes 30 minutes early for final launch checks.';
+
+        const remainingToLaunch = Math.max(0, launchTime - now);
+        daysEl.textContent = pad(Math.floor(remainingToLaunch / (1000 * 60 * 60 * 24)));
+        hoursEl.textContent = pad(Math.floor((remainingToLaunch / (1000 * 60 * 60)) % 24));
+        minutesEl.textContent = pad(Math.floor((remainingToLaunch / (1000 * 60)) % 60));
+        secondsEl.textContent = pad(Math.floor((remainingToLaunch / 1000) % 60));
+
+        const totalSetupDuration = Math.max(1, setupCompleteTime - startTime);
+        const elapsedSetup = Math.max(0, now - startTime);
+        const clampedPercent = Math.min(99.9, Math.max(0, (elapsedSetup / totalSetupDuration) * 100));
+
+        lbPercentText.textContent = `${clampedPercent.toFixed(1)}%`;
+        lbTimelineFill.style.width = `${clampedPercent}%`;
+
+        step2.classList.remove("completed");
+        step2.classList.add("active");
+        step2Circle.textContent = "2";
+        step2Status.textContent = `${Math.floor(clampedPercent)}% Complete`;
+
+        step3.classList.remove("active", "completed");
+        step3Circle.textContent = "3";
+        step3Status.textContent = "Upcoming";
+        stepsTrackFill.style.width = `${12 + (clampedPercent / 100) * 38}%`;
+      }
+
+      function renderFinal30Phase(now) {
+        standardCountdownWrap.style.display = "none";
         finalLaunchBox.style.display = "block";
-
-        const safeRemaining = Math.max(0, remainingMs);
-        const mins = Math.floor(safeRemaining / (1000 * 60));
-        const secs = Math.floor((safeRemaining / 1000) % 60);
-        finalBigTimer.textContent = `${pad(mins)}:${pad(secs)}`;
-
-        const displayMins = Math.ceil(safeRemaining / (1000 * 60));
-        finalMinutesLabel.textContent =
-          displayMins <= 1 ? "less than 1 minute" : `${displayMins} minutes`;
-
-        const windowProgress = ((finalWindowMs - safeRemaining) / finalWindowMs) * 100;
-        finalLineFill.style.width = `${Math.min(100, Math.max(0, windowProgress))}%`;
+        liveBannerBox.style.display = "none";
 
         statusBadge.classList.add("launch-mode");
-        statusBadgeText.textContent = "Final Launch Countdown";
+        statusBadgeText.textContent = "Final 30-Minute Launch Timer";
+        maintenanceHeading.textContent = "Final Launch Checks in Progress";
+        maintenanceMessage.innerHTML =
+          'Installation and load balancer setup for <span class="highlight">FoodSafe Pro</span> are complete. ' +
+          'The 30-minute launch timer is running, and the 24-hour live banner window is anchored to expire at ' +
+          '<span class="highlight">December 30, 2026 · 11:30 PM EST</span>.';
+
+        const remainingToLaunch = Math.max(0, launchTime - now);
+        const mins = Math.floor(remainingToLaunch / (1000 * 60));
+        const secs = Math.floor((remainingToLaunch / 1000) % 60);
+        finalBigTimer.textContent = `${pad(mins)}:${pad(secs)}`;
+
+        const ceilMins = Math.ceil(remainingToLaunch / (1000 * 60));
+        finalMinutesLabel.textContent = ceilMins <= 1 ? "less than 1 minute" : `${ceilMins} minutes`;
+
+        const windowProgress = ((finalWindowMs - remainingToLaunch) / finalWindowMs) * 100;
+        finalLineFill.style.width = `${Math.min(100, Math.max(0, windowProgress))}%`;
+
+        if (preBannerRemaining) {
+          preBannerRemaining.textContent = formatHMS(bannerExpireTime - now);
+        }
 
         step2.classList.remove("active");
         step2.classList.add("completed");
@@ -772,67 +1533,76 @@
 
         step3.classList.remove("completed");
         step3.classList.add("active");
+        step3Circle.textContent = "3";
         step3Status.textContent = "Launching Soon";
-
         stepsTrackFill.style.width = `${50 + (windowProgress / 2)}%`;
       }
 
-      function updateUI() {
-        const now = Date.now();
-        const remainingToLaunch = launchTime - now;
+      function renderLiveBannerPhase(now) {
+        standardCountdownWrap.style.display = "none";
+        finalLaunchBox.style.display = "none";
+        liveBannerBox.style.display = "block";
 
-        if (remainingToLaunch <= 0) {
-          renderLaunchReady();
+        statusBadge.classList.add("launch-mode");
+        statusBadgeText.textContent = "Live Now · 1-Day Banner";
+        maintenanceHeading.textContent = "FoodSafe Pro Is Officially Live";
+        maintenanceMessage.innerHTML =
+          'All upgrade tasks and final launch checks for <span class="highlight">FoodSafe Pro</span> are complete. ' +
+          'This live banner remains active for the remainder of the 24-hour window before automatic removal.';
+
+        const bannerRemaining = Math.max(0, bannerExpireTime - now);
+        const hms = formatHMS(bannerRemaining);
+        liveCountdownHHMMSS.textContent = hms;
+
+        const totalSeconds = Math.floor(bannerRemaining / 1000);
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        bannerExpireReadable.textContent = `${h}h ${pad(m)}m ${pad(s)}s`;
+
+        step2.classList.remove("active");
+        step2.classList.add("completed");
+        step2Circle.textContent = "✓";
+        step2Status.textContent = "Completed (100%)";
+
+        step3.classList.remove("active");
+        step3.classList.add("completed");
+        step3Circle.textContent = "✓";
+        step3Status.textContent = "Live Now";
+        stepsTrackFill.style.width = "100%";
+      }
+
+      function updateLifecycle() {
+        const now = Date.now();
+
+        if (now >= bannerExpireTime) {
+          removeMaintenanceAndEnterGateway();
           return false;
         }
 
-        if (remainingToLaunch <= finalWindowMs) {
-          renderFinal30(remainingToLaunch);
+        if (now >= launchTime) {
+          renderLiveBannerPhase(now);
           return true;
         }
 
-        standardWrap.style.display = "block";
-        finalLaunchBox.style.display = "none";
-        completeEl.style.display = "none";
+        if (now >= setupCompleteTime) {
+          renderFinal30Phase(now);
+          return true;
+        }
 
-        statusBadge.classList.remove("launch-mode");
-        statusBadgeText.textContent = "System Upgrade in Progress";
-
-        step2.classList.remove("completed");
-        step2.classList.add("active");
-        step2Circle.textContent = "2";
-
-        step3.classList.remove("active", "completed");
-        step3Status.textContent = "Upcoming";
-
-        const days = Math.floor(remainingToLaunch / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((remainingToLaunch / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((remainingToLaunch / (1000 * 60)) % 60);
-        const seconds = Math.floor((remainingToLaunch / 1000) % 60);
-
-        daysEl.textContent = pad(days);
-        hoursEl.textContent = pad(hours);
-        minutesEl.textContent = pad(minutes);
-        secondsEl.textContent = pad(seconds);
-
-        const totalSetupDuration = Math.max(1, setupCompleteTime - startTime);
-        const elapsedSetup = Math.max(0, now - startTime);
-        const rawPercent = (elapsedSetup / totalSetupDuration) * 100;
-        const clampedPercent = Math.min(99.9, Math.max(0, rawPercent));
-        const displayPercent = Math.floor(clampedPercent);
-
-        lbPercentText.textContent = `${clampedPercent.toFixed(1)}%`;
-        lbTimelineFill.style.width = `${clampedPercent}%`;
-        step2Status.textContent = `${displayPercent}% Complete`;
-
-        stepsTrackFill.style.width = `${12 + (clampedPercent / 100) * 38}%`;
+        renderSetupPhase(now);
         return true;
       }
 
-      if (updateUI()) {
-        const timer = setInterval(function () {
-          if (!updateUI()) {
-            clearInterval(timer);
+      if (visitWebsiteBtn) {
+        visitWebsiteBtn.addEventListener("click", removeMaintenanceAndEnterGateway);
+      }
+
+      if (updateLifecycle()) {
+        lifecycleInterval = setInterval(function () {
+          if (!updateLifecycle()) {
+            clearInterval(lifecycleInterval);
+            lifecycleInterval = null;
           }
         }, 1000);
       }
